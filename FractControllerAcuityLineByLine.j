@@ -112,7 +112,7 @@ Created by mb on 2021-12-21.
 }
 
 
-- (void) drawStimulusInRect: (CGRect) dirtyRect forView: (FractView) fractView { //console.info("FractControllerAcuityLineByLine>drawStimulusInRect");
+- (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerAcuityLineByLine>drawStimulusInRect");
     logMARdelta1line = [Settings isLineByLineChartModeConstantVA] ? 0 : 0.1;
     [self prepareDrawing];
     switch(state) {
@@ -153,8 +153,9 @@ Created by mb on 2021-12-21.
     if (!responseButtonsAdded) {
         const sze = 50, sze2 = sze / 2;
         [self buttonCenteredAtX: gAppController.viewWidth - sze2 y: viewHeightHalf - sze2 size: sze title: "Ø"];
-        [fractView addSubview: acuityNLinesPopup]; //to directly change number of lines
-        [fractView addSubview: acuityNOptosPopup]; //to directly change number of optotypes
+        const contentView = [[self window] contentView];
+        [contentView addSubview: acuityNLinesPopup]; //to directly change number of lines
+        [contentView addSubview: acuityNOptosPopup]; //to directly change number of optotypes
     }
 
     CGContextRestoreGState(cgc);

@@ -28,7 +28,7 @@ FractView.j
 
 
 - (void) drawRect: (CGRect) dirtyRect { //console.info("FractView>drawRect");
-    [[[self window] delegate] drawStimulusInRect: dirtyRect forView: self];
+    [[[self window] delegate] drawStimulusInRect: dirtyRect];
 }
 
 

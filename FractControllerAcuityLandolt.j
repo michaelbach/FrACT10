@@ -26,7 +26,7 @@ Created by Bach on 18.07.2017.
 - (CPString) composeExportString {return [self acuityComposeExportString];}
 
 
-- (void) drawStimulusInRect: (CGRect) dirtyRect forView: (FractView) fractView { //console.info("FractControllerAcuityLandolt>drawStimulusInRect");
+- (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerAcuityLandolt>drawStimulusInRect");
     trialInfoString = [self acuityComposeTrialInfoString];
     [self prepareDrawing];
     switch(state) {

@@ -70,7 +70,7 @@
 }
 
 
-- (void) drawStimulusInRect: (CGRect) dirtyRect forView: (FractView) fractView { //console.info("FractControllerBalmMotion>drawStimulusInRect, state: ", state);
+- (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerBalmMotion>drawStimulusInRect, state: ", state);
     trialInfoString = [self composeTrialInfoString];
     [self prepareDrawing];
     switch(state) {
@@ -91,15 +91,17 @@
                 case 6: dx = 0; dy = motionOffset;  break;
             }
             [self drawAllDotsDx: dx dy: dy];
+            if (animationRequestID) window.cancelAnimationFrame(animationRequestID);
             animationRequestID = window.requestAnimationFrame(function(timeStamp) {
                 //console.info("frameAnimation", timeStamp)
+                animationRequestID = 0;
                 if (isMoving) {
                     if (animationTimeStamp < 0) animationTimeStamp = timeStamp;
                     const deltaTSecs = (timeStamp - animationTimeStamp) / 1000;
                     animationTimeStamp = timeStamp;
                     motionOffset += speedInPixPerSec * deltaTSecs;
                     if (motionOffset > viewWidthHalf) motionOffset -= viewWidthHalf;
-                    [fractView display];
+                    [[[self window] contentView] display];
                 }
             })
             break;
@@ -107,14 +109,28 @@
     }
     CGContextRestoreGState(cgc);
     CGContextSetFillColor(cgc, gColorBack);
-    [super drawStimulusInRect: dirtyRect forView: fractView];
+    [super drawStimulusInRect: dirtyRect];
+}
+
+
+- (void) stopMotion {
+    isMoving = NO;
+    if (animationRequestID) {
+        window.cancelAnimationFrame(animationRequestID);
+        animationRequestID = 0;
+    }
 }
 
 
 - (void) trialEnd { //console.info("FractControllerBalmMotion>trialEnd");
-    isMoving = NO;
-    window.cancelAnimationFrame(animationRequestID);
+    [self stopMotion];
     [super trialEnd];
+}
+
+
+- (void) runEnd { //console.info("FractControllerBalmMotion>runEnd");
+    [self stopMotion];
+    [super runEnd];
 }
 
 

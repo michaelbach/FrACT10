@@ -149,7 +149,7 @@ const specialBcmStepsize = 0.1;
 }
 
 
-- (void) drawStimulusInRect: (CGRect) dirtyRect forView: (FractView) fractView {
+- (void) drawStimulusInRect: (CGRect) dirtyRect {
     isGratingColor = [Settings isGratingColor];
     isErrorDiffusion = [Settings isGratingErrorDiffusion];
     [self calculateForeBackColors];

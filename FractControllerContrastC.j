@@ -13,7 +13,7 @@ Created by Bach on 2020-08-17
 }
 
 
-- (void) drawStimulusInRect: (CGRect) dirtyRect forView: (FractView) fractView { //console.info("FractControllerContrastC>drawStimulusInRect");
+- (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerContrastC>drawStimulusInRect");
     [self calculateForeBackColors];
     [self prepareDrawing];
     switch(state) {

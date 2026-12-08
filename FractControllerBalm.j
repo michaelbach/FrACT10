@@ -59,7 +59,7 @@
 }
 //alternateButton: "Cancel  (ߵcߴ)"
 
-- (void) drawStimulusInRect: (CGRect) dirtyRect forView: (FractView) fractView { //console.info("FractControllerBalm>drawStimulusInRect");
+- (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerBalm>drawStimulusInRect");
     [TrialHistoryManager setValue: 1];
     CGContextSaveGState(cgc);
     CGContextTranslateCTM(cgc,  viewWidthHalf, viewHeightHalf); //origin to center

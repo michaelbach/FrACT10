@@ -25,7 +25,7 @@
 }
 
 
-- (void) drawStimulusInRect: (CGRect) dirtyRect forView: (FractView) fractView { //console.info("FractControllerBalmLocation>drawStimulusInRect");
+- (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerBalmLocation>drawStimulusInRect");
     trialInfoString = [self composeTrialInfoString];
     [self prepareDrawing];
     switch(state) {
@@ -50,7 +50,7 @@
     }
     CGContextRestoreGState(cgc);
     CGContextSetFillColor(cgc, gColorBack);
-    [super drawStimulusInRect: dirtyRect forView: fractView];
+    [super drawStimulusInRect: dirtyRect];
 }
 
 

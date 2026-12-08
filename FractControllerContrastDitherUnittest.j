@@ -19,7 +19,7 @@ Created by Bach on 2025-03-11
 }
 
 
-- (void) drawStimulusInRect: (CGRect) dirtyRect forView: (FractView) fractView { //CPLog("FractControllerContrastDitherUnittest>drawStimulusInRect");
+- (void) drawStimulusInRect: (CGRect) dirtyRect { //CPLog("FractControllerContrastDitherUnittest>drawStimulusInRect");
     [self calculateForeBackColors];
     [self prepareDrawing];
     const w = 10;

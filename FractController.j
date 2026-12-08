@@ -213,15 +213,16 @@ kStateDrawBack = 0; kStateDrawFore = 1; kStateDrawFore2 = 2;
  */
 - (void) prepareDrawing { //console.info("FractController>prepareDrawing");
     cgc = [[CPGraphicsContext currentContext] graphicsPort];
+    const viewBounds = [[[self window] contentView] bounds];
     CGContextSetFillColor(cgc, gColorBack);
     if ([self isAcuityTAO])
         CGContextSetFillColor(cgc, [CPColor whiteColor]); //contrast always 100% with TAO
     if ([self isContrastOptotype] && [Settings isContrastDithering]) {
         CGContextSetFillColor(cgc, colorBackUndithered); //else black background is briefly visible, due to dithering delay
-        CGContextFillRect(cgc, [[self window] frame]);
+        CGContextFillRect(cgc, viewBounds);
         CGContextSetFillColor(cgc, gColorBack);
     }
-    CGContextFillRect(cgc, [[self window] frame]);
+    CGContextFillRect(cgc, viewBounds);
     CGContextSaveGState(cgc);
     CGContextTranslateCTM(cgc,  viewWidthHalf, viewHeightHalf); //origin to center
     CGContextTranslateCTM(cgc,  -xEccInPix, -yEccInPix); //eccentric if desired
@@ -463,9 +464,6 @@ kStateDrawBack = 0; kStateDrawFore = 1; kStateDrawFore2 = 2;
 
 - (void) trialEnd { //console.info("FractController>trialEnd");
     [self invalidateTrialTimers];
-
-    CGContextSetFillColor(cgc, gColorBack); //need to clear for ISI to work
-    CGContextFillRect(cgc, [[self window] frame]);
 
     [TrialHistoryManager setIsCorrect: responseWasCorrect]; //placed here so reached by "onTimeoutAutoResponse"
     [thresholder enterTrialOutcomeWithAppliedStim: [self stimThresholderunitsFromDeviceunits: stimStrengthInDeviceunits] wasCorrect: responseWasCorrect];
