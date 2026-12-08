@@ -94,10 +94,7 @@ kStateDrawBack = 0; kStateDrawFore = 1; kStateDrawFore2 = 2;
         [gAppController setRunAborted: YES];
         [[self window] makeKeyAndOrderFront: self];  [[self window] makeFirstResponder: self];
 
-        //[self performSelector: @selector(runStart) withObject: nil afterDelay: 0.01]; //geht nicht mehr nach DEPLOY???
         [MDBDispersionEstimation initResultStatistics];  ci95String = "";
-        //[self runStart];
-        //[self unittestContrastDeviceThresholdConversion];
     }
     return self;
 }
@@ -506,6 +503,7 @@ kStateDrawBack = 0; kStateDrawFore = 1; kStateDrawFore2 = 2;
     [self invalidateTrialTimers];
     const sv = [[[self window] contentView] subviews];
     for (let svi of sv) [svi removeFromSuperview];
+    [[self window] setDelegate: nil];
     [[self window] close];
     [gAppController setRunAborted: (iTrial < nTrials)]; //premature end?
     [gAppController setCurrentTestResultExportString: [self composeExportString]];

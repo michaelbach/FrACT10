@@ -57,9 +57,7 @@
  */
 
 @implementation AppController: CPWindowController {
-    @outlet CPWindow fractControllerWindow;
     @outlet CPPanel settingsPanel;
-    CPPanel currentInfoPanel;
     @outlet MDBButton_Test buttonAcuityTAO;
     @outlet CPButton buttonExportClip;
     @outlet CPButton buttonExportPDF;
@@ -74,6 +72,8 @@
     @outlet CPPopUpButton settingsPaneMiscSoundsRunEndPopUp;
     @outlet MDBLabel resultStringField;
     @outlet CPTextField calibrationWarningField;
+    CPWindow fractControllerWindow;
+    CPPanel currentInfoPanel;
     CPString versionDateString @accessors; //for the main Xib window top right
     CPString currentTestResultUnit @accessors;
     CPString currentTestResultExportString @accessors;
@@ -194,6 +194,11 @@
     [CPMenu setMenuBarVisible: NO];
     [self setupWindowEventListeners];
 
+    const fractRect = CGRectMake(0, 0, kFractWidth, kFractHeight);
+    fractControllerWindow = [[CPWindow alloc] initWithContentRect: fractRect styleMask: CPBorderlessBridgeWindowMask];
+    [fractControllerWindow setHasShadow: NO];  [fractControllerWindow setReleasedWhenClosed: NO];
+    [fractControllerWindow setContentView: [[FractView alloc] initWithFrame: fractRect]];
+    
     [Settings setPatID: gPatIDdefault]; //clear ID string
     [Settings checkDefaults]; //also in settings cookie
 
@@ -457,11 +462,6 @@
     const UI_UPDATE_DELAY = 1; //1 millisecond is enough
     setTimeout(() => {[[[self window] contentView] setNeedsDisplay: YES];}, UI_UPDATE_DELAY);
     //console.info(gTestDetails);
-}
-
-
-- (void) drawStimulusInRect: (CGRect) dirtyRect forView: (FractView) fractView { //console.info("AppController>drawStimulusInRect");
-    [currentFractController drawStimulusInRect: dirtyRect forView: fractView];
 }
 
 

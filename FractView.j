@@ -6,31 +6,29 @@ FractView.j
  
 */
 
-@import "AppController.j"
+@import <AppKit/CPView.j>
 
 
 /**
- This class is necessary to allow all subclasses of FractController to draw
- using the delegate as established in the Interface Builder
- Created by Bach on 18.07.2017.
+ Custom contentView for fractControllerWindow; delegates drawing to the window's delegate (the active FractController).
+ Created by Bach on 18.07.2017, major revision 2026-12-08.
  */
+
 @implementation FractView : CPView {
-    @outlet CPWindowController drawingDelegate; //has a connection from view to delegate in IB
-    //SEL drawStimulusInRect; //not needed
 }
 
 
 /**
- This is never called, does not need to be here. Initialisation is done by IB
+ This is called by AppController. Does currently nothing, prepare for physical pixels
  */
-- (id) initWithFrame: (CGRect)frame { //console.info("FractView>initWithFrame");
-    self = [super initWithFrame:frame];
+- (id) initWithFrame: (CGRect) frame { //console.info("FractView>initWithFrame");
+    self = [super initWithFrame: frame];
     return self;
 }
 
 
 - (void) drawRect: (CGRect) dirtyRect { //console.info("FractView>drawRect");
-    [drawingDelegate drawStimulusInRect: dirtyRect forView: self];
+    [[[self window] delegate] drawStimulusInRect: dirtyRect forView: self];
 }
 
 
