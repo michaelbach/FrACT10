@@ -18,15 +18,6 @@ FractView.j
 }
 
 
-/**
- This is called by AppController. Does currently nothing, prepare for physical pixels
- */
-- (id) initWithFrame: (CGRect) frame { //console.info("FractView>initWithFrame");
-    self = [super initWithFrame: frame];
-    return self;
-}
-
-
 - (void) drawRect: (CGRect) dirtyRect { //console.info("FractView>drawRect");
     [[[self window] delegate] drawStimulusInRect: dirtyRect];
 }

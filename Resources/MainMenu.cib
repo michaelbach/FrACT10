@@ -165,8 +165,8 @@ S;17;Test sound volumeS;60;The (vertical) length of a single vernier line in arc
  S;118;The alpha value (0=transparent, 1=opaque) of a disabled test button. Set to zero to completely hide disabled buttons.
 S;120;The background color of the entire window can be selected here.
 Useful for instance when you want a darker environment.
-S;110;The devicePixelRatio. Any value >1 means FrACT cannot use the full resolution of the screen for high acuity.
- S;47;The height of the current window FrACT can use.S;47;The maximal eccentricity reached by the wedge. S;77;The number of trials presented when 2 choices are possible (Light / no light)S;125;The number of trials presented when 2 choices are possible (e.g. Vernier).
+S;22;The devicePixelRatio.
+S;47;The height of the current window FrACT can use.S;47;The maximal eccentricity reached by the wedge. S;77;The number of trials presented when 2 choices are possible (Light / no light)S;125;The number of trials presented when 2 choices are possible (e.g. Vernier).
 
 You can select a suggestion or enter any value.
  S;155;The number of trials presented when 4 choices are possible (e.g. tumbling E, or Landolt ring set for 4).

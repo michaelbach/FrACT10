@@ -164,6 +164,7 @@
  Our main initialisation begins here
  */
 - (id) init { //console.info("AppController>init");
+    [CPView setHighDPIDrawingEnabled: YES]; //This is the default, but let's make it explicit
     gAppController = self; //so others can reference globally
     [Misc CPLogSetup];
     settingsNeededNewDefaults = [Settings needNewDefaults];
