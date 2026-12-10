@@ -241,6 +241,14 @@ Optotypes.j
 }
 
 
+- (void) drawPlusWithStrokeInPx: (float) d {
+    const pnts1 = [[-3,-1], [+3,-1], [+3,+1], [-3,+1]];
+    CGContextBeginPath(cgc);  [self fillPolygon: pnts1 withD: d / 2];  CGContextFillPath(cgc);
+    const pnts2 = [[-1,-3], [+1,-3], [+1,+3], [-1,+3]];
+    CGContextBeginPath(cgc);  [self fillPolygon: pnts2 withD: d / 2];  CGContextFillPath(cgc);
+}
+
+
 - (void) tumblingEWithStrokeInPx: (float) d direction: (int) theDirection {
     if (![0, 2, 4, 6].includes(theDirection)) {
         console.error ("Optotypes>tumblingEWithStrokeInPx, theDirection:", theDirection, " should not occur");

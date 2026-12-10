@@ -31,6 +31,7 @@
 @import "FractControllerBalmLight.j"
 @import "FractControllerBalmLocation.j"
 @import "FractControllerBalmMotion.j"
+@import "FractControllerCalCheck.j"
 @import "RewardsController.j"
 @import "TAOController.j"
 @import "SoundManager.j"
@@ -383,6 +384,9 @@
     [buttonExportClip setEnabled: NO];  [buttonExportPDF setEnabled: NO];  [buttonPlot setEnabled: NO];
     [[SoundManager sharedManager] initAfterUserinteraction];
     gCurrentTestID = testNr;
+    if (gCurrentTestID === kTestCalCheck) {
+        [self runFractController2];  return;
+    }
     if ([Settings isNotCalibrated]) {
         gLatestAlert = [CPAlert alertWithMessageText: "Calibration is mandatory for valid results!"
                                        defaultButton: "I just want to try…" alternateButton: "OK, go to  ‘⛭ Settings’" otherButton: "Cancel"
@@ -409,7 +413,7 @@
 - (void) runFractController2 { //console.info("AppController>runFractController2");
     [self closeAllPanels];
 
-    if ([Settings showResponseInfoAtStart] && !([kTestContrastDitherUnittest, kTestBalmGeneral, kTestBalmLight, kTestBalmLocation, kTestBalmMotion].includes(gCurrentTestID))) {
+    if ([Settings showResponseInfoAtStart] && !([kTestContrastDitherUnittest, kTestBalmGeneral, kTestBalmLight, kTestBalmLocation, kTestBalmMotion, kTestCalCheck].includes(gCurrentTestID))) {
         currentInfoPanel = [ResponseInfoPanelController panelForTestID: gCurrentTestID];
         [self centerAllPanels];
         [currentInfoPanel makeKeyAndOrderFront: self];

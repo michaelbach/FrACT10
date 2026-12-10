@@ -71,6 +71,7 @@
 		8AB27F722DE8630900F68D21 /* MDB2plot.j in CopyFiles */ = {isa = PBXBuildFile; fileRef = 8AB27F712DE8630900F68D21 /* MDB2plot.j */; };
 		8AB27F742DE86ABF00F68D21 /* PlotController.j in CopyFiles */ = {isa = PBXBuildFile; fileRef = 8AB27F732DE86ABF00F68D21 /* PlotController.j */; };
 		8AB394242F5B0A060018979F /* ResponseInfoPanelController.j in CopyFiles */ = {isa = PBXBuildFile; fileRef = 8AB394232F5B0A060018979F /* ResponseInfoPanelController.j */; };
+		8AB76D9E30CAA3FF001E3D47 /* FractControllerCalCheck.j in CopyFiles */ = {isa = PBXBuildFile; fileRef = 8AB76D9D30CAA3FF001E3D47 /* FractControllerCalCheck.j */; };
 		8ABF4DC72D804E8000F63DD5 /* MDBAlert.j in CopyFiles */ = {isa = PBXBuildFile; fileRef = 8ABF4DC62D804E8000F63DD5 /* MDBAlert.j */; };
 		8ABF4DC92D804FA400F63DD5 /* FractControllerBalm.j in CopyFiles */ = {isa = PBXBuildFile; fileRef = 8ABF4DC82D804FA400F63DD5 /* FractControllerBalm.j */; };
 		8AC85E423016711F00B199D7 /* MDBSimplestatistics.j in CopyFiles */ = {isa = PBXBuildFile; fileRef = 8AC85E413016711F00B199D7 /* MDBSimplestatistics.j */; };
@@ -141,6 +142,7 @@
 				8A9BDBD72F3BD7B0005C7A79 /* MDBSetHandCursor.j in CopyFiles */,
 				8A061F602A273809006B5CAD /* Globals.j in CopyFiles */,
 				8AAB437E2A55824B00825E47 /* FractControllerContrastG.j in CopyFiles */,
+				8AB76D9E30CAA3FF001E3D47 /* FractControllerCalCheck.j in CopyFiles */,
 				8AB0A5712F88E35200FDA0CE /* index4testing.html in CopyFiles */,
 				8AF26B652D4F6EBA0033A618 /* CardController.j in CopyFiles */,
 				8AAB438C2A55826800825E47 /* Thresholder.j in CopyFiles */,
@@ -238,6 +240,7 @@
 		8AB27F712DE8630900F68D21 /* MDB2plot.j */ = {isa = PBXFileReference; explicitFileType = sourcecode.c.objc; path = MDB2plot.j; sourceTree = SOURCE_ROOT; };
 		8AB27F732DE86ABF00F68D21 /* PlotController.j */ = {isa = PBXFileReference; explicitFileType = sourcecode.c.objc; path = PlotController.j; sourceTree = SOURCE_ROOT; };
 		8AB394232F5B0A060018979F /* ResponseInfoPanelController.j */ = {isa = PBXFileReference; explicitFileType = sourcecode.c.objc; path = ResponseInfoPanelController.j; sourceTree = "<group>"; };
+		8AB76D9D30CAA3FF001E3D47 /* FractControllerCalCheck.j */ = {isa = PBXFileReference; explicitFileType = sourcecode.c.objc; path = FractControllerCalCheck.j; sourceTree = SOURCE_ROOT; };
 		8ABDA6D4291A501000D68E3C /* capp */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = capp; sourceTree = BUILT_PRODUCTS_DIR; };
 		8ABF4DC62D804E8000F63DD5 /* MDBAlert.j */ = {isa = PBXFileReference; explicitFileType = sourcecode.c.objc; path = MDBAlert.j; sourceTree = SOURCE_ROOT; };
 		8ABF4DC82D804FA400F63DD5 /* FractControllerBalm.j */ = {isa = PBXFileReference; explicitFileType = sourcecode.c.objc; path = FractControllerBalm.j; sourceTree = SOURCE_ROOT; };
@@ -323,6 +326,7 @@
 				8A0CDCF32D67943A0013BE3A /* FractControllerBalmLight.j */,
 				8A9E4D412D7A15F80056D4B9 /* FractControllerBalmLocation.j */,
 				8A865B922D7B246200743123 /* FractControllerBalmMotion.j */,
+				8AB76D9D30CAA3FF001E3D47 /* FractControllerCalCheck.j */,
 				F71043F69484B3E36875B5AE /* FractView.j */,
 				C61449039211562F0283776F /* GammaView.j */,
 				5139419A9E317C413C110C0F /* AlternativesGenerator.j */,

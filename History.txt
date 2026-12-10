@@ -1,5 +1,6 @@
 # History
 
+2026-12-10 add CalCheck
 2026-12-09 detailed analysis revealed that Cappuccino really draws on the physical pixels, while using the coordinate system of scaled pixels. So this issue is largely resolved. Removed code that had planned for this and changed the tooltip for the devicePixelRatio accordingly
 2026-12-08 simplify logic around FractView, replace XIB by programmatic window generation: prepares drawing physical pixels; simplifiy drawStimulusInRect: (dropped forView:), clean up requestAnimationFrame.j lifecycle in FractControllerBalmMotion, remove off-drawRect: fill & used bounds in FractController.j
 2026-11-24 `devicePixelRatio` field more readable, deploy

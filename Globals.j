@@ -63,6 +63,7 @@ kTestContrastG = 9; kTestAcuityLineByLine = 10;
 kTestBalmGeneral = 11;
 kTestBalmLight = 12; kTestBalmLocation = 13; kTestBalmMotion = 14;
 kTestContrastDitherUnittest = 15;
+kTestCalCheck = 16;
 
 @typedef NAlternativesIndexType
 kNAlternativesIndex2 = 0; kNAlternativesIndex4 = 1; kNAlternativesIndex8plus = 2;
@@ -242,7 +243,8 @@ gTestRegistry = { //Object to hold all tests, names, their classes, shortcuts et
     [kTestBalmLight]: {testName: "BalmLight", className: "FractControllerBalmLight", name4xport: "BalmLight"},
     [kTestBalmLocation]: {testName: "BalmLocation", className: "FractControllerBalmLocation", name4xport: "BalmLocation"},
     [kTestBalmMotion]: {testName: "BalmMotion", className: "FractControllerBalmMotion", name4xport: "BalmMotion"},
-    [kTestContrastDitherUnittest]: {testName: "ContrastDitherUnittest", className: "FractControllerContrastDitherUnittest", shortcut: "9"}
+    [kTestContrastDitherUnittest]: {testName: "ContrastDitherUnittest", className: "FractControllerContrastDitherUnittest", shortcut: "9"},
+    [kTestCalCheck]: {testName: "CalibrationCheck", className: "FractControllerCalCheck", shortcut: "K"}
 };
 kBalmTestIDs = [kTestBalmLight, kTestBalmLocation, kTestBalmMotion];
 gCurrentTestID = kTestNone;

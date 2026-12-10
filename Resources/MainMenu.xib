@@ -248,7 +248,7 @@ Shortcut: s
                         </connections>
                     </button>
                     <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hHP-WN-mFO" propertyAccessControl="none">
-                        <rect key="frame" x="184" y="173" width="102" height="23"/>
+                        <rect key="frame" x="151" y="173" width="102" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <string key="toolTip">Toggle fullscreen                  .               
 
@@ -264,7 +264,7 @@ Shortcut: f
                         </connections>
                     </button>
                     <button toolTip="Guess what this button does…    " verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="CDI-8L-YSC">
-                        <rect key="frame" x="514" y="173" width="102" height="23"/>
+                        <rect key="frame" x="547" y="173" width="102" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <buttonCell key="cell" type="roundTextured" title="Help   " bezelStyle="texturedRounded" image="iconHelp" imagePosition="left" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="7qY-Pl-QqO">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -445,7 +445,7 @@ Depending on your browser, it will ask for file location or ask whether it's ok 
                         </connections>
                     </popUpButton>
                     <button imageHugsTitle="YES" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="COK-Dg-nfY" propertyAccessControl="none">
-                        <rect key="frame" x="345" y="173" width="110" height="23"/>
+                        <rect key="frame" x="411" y="173" width="110" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <string key="toolTip">For a smartphone as PHONE RESPONSE BOX this will pair the phone with a QR code.
 
@@ -476,6 +476,22 @@ Shortcut: r
                             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                         </textFieldCell>
                     </textField>
+                    <button tag="16" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="saS-Kh-qfz" propertyAccessControl="none">
+                        <rect key="frame" x="283" y="173" width="102" height="23"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                        <string key="toolTip">Calibration Check.
+
+Shortcut: k
+ </string>
+                        <buttonCell key="cell" type="roundTextured" title="CalCheck" bezelStyle="texturedRounded" image="iconCalCheck" imagePosition="left" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="FNV-lq-Y4z">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                            <string key="keyEquivalent">k</string>
+                        </buttonCell>
+                        <connections>
+                            <action selector="buttonDoTest_action:" target="450" id="MY8-xk-NjP"/>
+                        </connections>
+                    </button>
                 </subviews>
             </view>
             <connections>
@@ -4585,6 +4601,7 @@ Useful for instance when you want a darker environment.
         <image name="buttonContrastLetters" width="1098" height="1098"/>
         <image name="buttonGrating" width="412" height="412"/>
         <image name="iconAbout" width="396" height="396"/>
+        <image name="iconCalCheck" width="16" height="16"/>
         <image name="iconCross" width="482" height="480"/>
         <image name="iconFullscreen" width="768" height="768"/>
         <image name="iconHelp" width="356" height="356"/>
