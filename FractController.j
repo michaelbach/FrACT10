@@ -334,10 +334,10 @@ kStateDrawBack = 0; kStateDrawFore = 1; kStateDrawFore2 = 2;
     [self buttonCenteredAtX: viewWidthHalf y: viewHeightHalf - sze2 size: sze title: kKEY_RESPONSE_DOWN];
 }
 
-- (CPButton) buttonCenteredAtX: (float) x y: (float) y size: (float) size title: (CPString) title {
+- (void) buttonCenteredAtX: (float) x y: (float) y size: (float) size title: (CPString) title {
     [self buttonCenteredAtX: x y: y size: size title: title keyEquivalent: title];
 }
-- (CPButton) buttonCenteredAtX: (float) x y: (float) y size: (float) size title: (CPString) title keyEquivalent: (CPString) keyEquivalent { //console.info("FractControllerAcuityE>buttonAtX…", x, y, size, title, keyEquivalent);
+- (void) buttonCenteredAtX: (float) x y: (float) y size: (float) size title: (CPString) title keyEquivalent: (CPString) keyEquivalent { //console.info("FractControllerAcuityE>buttonAtX…", x, y, size, title, keyEquivalent);
     y = y + viewHeightHalf //contentView is not affected by CGContextTranslateCTM, so I'm shifting y here to 0 at center
     const sze2 = size / 2;
     const button = [[CPButton alloc] initWithFrame: CGRectMake(x - sze2, y - sze2, size, size)];
@@ -346,7 +346,6 @@ kStateDrawBack = 0; kStateDrawFore = 1; kStateDrawFore2 = 2;
     [button setBezelStyle: CPRoundRectBezelStyle];
     [[[self window] contentView] addSubview: button];
     responseButtonsAdded = YES;
-    return button;
 }
 - (IBAction) responseButton_action: (id) sender { //console.info("FractController>responseButton_action");
     responseKeyChar = [sender keyEquivalent]; //console.info("<",responseKeyChar,">");
@@ -396,7 +395,10 @@ kStateDrawBack = 0; kStateDrawFore = 1; kStateDrawFore2 = 2;
 - (void) processKeyDownEvent { //console.info("FractController>processKeyDownEvent");
     if (discardKeyEntries) return; //flushing the event queue to discard early responses
     const ca = [alternativesGenerator currentAlternative];
-    if (responseKeyChar === "Ø") [self runEnd]; //added for the phone response box
+    if (responseKeyChar === "Ø") {
+        [self runEnd]; //added for the phone response box
+        return;
+    }
     const r = [self responseNumberFromChar: responseKeyChar];
     [TrialHistoryManager setPresented: ca];
     [TrialHistoryManager setResponded: r];

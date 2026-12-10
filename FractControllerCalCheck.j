@@ -69,7 +69,6 @@ Created by mb on 2026-12-10.
     if (!responseButtonsAdded) {
         const sze = 50, sze2 = sze / 2;
         [self buttonCenteredAtX: gAppController.viewWidth - sze2 y: viewHeightHalf - sze2 size: sze title: "Done"];
-        responseButtonsAdded = YES;
     }
 
     CGContextRestoreGState(cgc);
