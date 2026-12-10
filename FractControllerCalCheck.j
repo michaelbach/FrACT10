@@ -46,10 +46,22 @@ Created by mb on 2026-12-10.
             [optotypes drawPlusWithStrokeInPx: [MiscSpace strokePixelsFromlogMAR: localLogMAR]];
             CGContextSetFillColor(cgc, [CPColor blueColor]);
             CGContextSetTextDrawingMode(cgc, kCGTextFill);
-            CGContextSelectFont(cgc, "30px sans-serif"); //must be CSS
+            CGContextSelectFont(cgc, "36px sans-serif"); //must be CSS
             let lineHeight = 36, yPos = -viewHeightHalf + lineHeight;
-            let s = "   After calibration: stroke width ≣ 1 cm, bar length ≣ 3 cm.";
-            CGContextShowTextAtPoint(cgc, -viewWidthHalf, yPos, s);
+            CGContextShowTextAtPointCentered(cgc, 0, yPos, "Quick Spatial Calibration Check");
+            yPos += 1.5 * lineHeight;
+
+            CGContextSelectFont(cgc, "28px sans-serif"); //must be CSS
+            let s = "Stroke width should be 1 cm, bar length/height: 3 cm.";
+            CGContextShowTextAtPointCentered(cgc, 0, yPos, s);
+            yPos += lineHeight;
+            s = "If not, →Settings▸Calibrate (with ruler or plastic card).";
+            CGContextShowTextAtPointCentered(cgc, 0, yPos, s);
+
+            if ([Settings isNotCalibrated]) {
+                s = "(probably not calibrated yet)";
+                CGContextShowTextAtPointCentered(cgc, 0, viewHeightHalf - 3 * lineHeight, s);
+            }
             break;
         default: break;
     }
@@ -74,9 +86,8 @@ Created by mb on 2026-12-10.
 }
 
 
-- (void) runEnd { console.info("FractControllerCalCheck>runEnd");
+- (void) runEnd { //console.info("FractControllerCalCheck>runEnd");
     [Settings setDistanceInCM: distanceSaved];
-
     [super runEnd];
 }
 

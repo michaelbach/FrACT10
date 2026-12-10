@@ -257,7 +257,7 @@
     _sendHTMLMessageOnRunDone = YES; //need to switch off again if parsing below fails
     switch(m2) {
         case "testNumber": case "TestNumber":
-            if ((m3AsNumber >= 1) && (m3AsNumber <= 10)) {
+            if ((m3AsNumber >= 1) && (m3AsNumber <= 16)) {
                 [self _notify: "notificationRunFractControllerTest" object: m3AsNumber];  return;
             }
         case "acuity": case "Acuity": { //need brackets so scope of variables stays local

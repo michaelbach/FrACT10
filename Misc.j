@@ -297,6 +297,18 @@ function _pause(ms) { //console.info("Misc>_pause");
 }
 
 
+function CGContextShowTextAtPointCentered(aContext, x, y, aString) {
+    let textWidth = aString.length * 12;
+    try {
+        const tInfo = cgc.measureText(aString);
+        textWidth = tInfo.width;
+        //textHeight=tInfo.emHeightAscent + tInfo.emHeightDescent;
+    } catch(e) {}
+    x = x - (textWidth / 2.0);
+    CGContextShowTextAtPoint(aContext, x, y, aString);
+};
+
+
 /**
  Given an epsilon, we test for "equality" of 2 floating point numbers
  */
