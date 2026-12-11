@@ -492,7 +492,7 @@ await doTextTestfunText("Test fullscreen", async () => {// do this later, doesn'
 
     await doTextTestfunText("Internal unit tests…", async () => {
         await oneStep3Ms('unittest', 'allAutomatic', '');
-        await oneStep3Ms('setValue', 'resultString', "… successful (see console).");
+        await oneStep3Ms('setValue', 'resultString', "… successful (see console for details).");
     });
 	await doTextTestfunText("Test `getVersion` etc.", async () => {
         let response = await oneStep3Ms('getVersion', '', '');
