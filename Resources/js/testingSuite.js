@@ -4,6 +4,7 @@
 History
 =======
 
+ 2026-12-11 add CalCheck
  2026-08-31 unsuccessfully tried to read, e.g., shift to speed up the testing suite (events don't trickle down there)
  2026-08-23 reduce feedback sound during testing (becomes anoying)
  2026-06-13 acknowledge a possible "updated settings…" dialog, ensure standard start settings
@@ -21,7 +22,6 @@ History
  2025-01-10 add settingsPanes etc., convert function declarations to arrow functions
  2025-01-05 add rewardPicturesWhenDone
  2025-01-01 created
-
 */
 
 'use strict';
@@ -435,6 +435,15 @@ const testAllPresets = async () => { //console.info("testAllPresets");
 }
 
 
+const runCalCheck = async () => {
+    const s = "Calibration Check (will indicate “not calibrated”, no worries, because of defaulting all settings)";  addText(" ↓ " + s);
+    tellIframe3Ms('run', 'testNumber', '16'); //this will never respond, so no `await`
+    await pauseMilliseconds(pauseViewMS);
+    await ensureHomeState(); //need to terminate with this because this test itself never terminates by itself
+    addText("↑ " + s + ": Done." + crlf);
+}
+
+
 // run one sub-test with leading and trailing text info
 const doTextTestfunText = async (text, testfun) => {
     await ensureHomeState();
@@ -445,6 +454,9 @@ const doTextTestfunText = async (text, testfun) => {
 	await pauseMilliseconds(pauseViewMS);
 	addText("↑ " + text + ": Done." + crlf);
 }
+
+
+/////////////////////////////////////////////////////////////////////////////
 
 
 /* testingSuite */
@@ -548,6 +560,8 @@ await doTextTestfunText("Test fullscreen", async () => {// do this later, doesn'
         await pauseMilliseconds(pauseViewMS);
         await oneStep3Ms('setSetting', 'windowBackgroundColor', '666666');
     });
+
+    await runCalCheck();
 
 	addText("↓ Set `Standard Defaults` & Reload.");
 	await oneStep3Ms('setSetting', 'Preset', 'Standard Defaults');

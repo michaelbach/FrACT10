@@ -254,6 +254,7 @@
 
 
 + (void) manageRun {
+    if ([Misc isInRun]) return; //avoid runstart while a test is running already
     _sendHTMLMessageOnRunDone = YES; //need to switch off again if parsing below fails
     switch(m2) {
         case "testNumber": case "TestNumber":
