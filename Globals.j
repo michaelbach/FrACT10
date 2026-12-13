@@ -97,7 +97,7 @@ gSoundsTrialStart = ["click02.mp3", "notify1.mp3", "notify2.mp3"];
 
 
 //all settings and their types for `Settings` and `ControlDispatcher`
-gSettingsNamesAndTypesMap = new Map([
+Object.freeze(gSettingsNamesAndTypesMap = new Map([
     //[name, {type, dflt, min, max}]
     ["presetName", {type: "str", dflt: "Standard Defaults", min: null, max: null}], //above all or for all setting tabs
     ["autoRunIndex", {type: "int", dflt: kAutoRunIndexNone, min: kAutoRunIndexNone, max: kAutoRunIndexLow}],
@@ -226,9 +226,9 @@ gSettingsNamesAndTypesMap = new Map([
     ["enableTestBalmGeneral", {type: "bool", dflt: YES, min: null, max: null}],
     ["isAllSettingsDisabled", {type: "bool", dflt: NO, min: null, max: null}],
     ["alphaWhenDisabled", {type: "float", dflt: 0.2, min: 0, max: 1}],
-]);
+]));
 
-gTestRegistry = { //Object to hold all tests, names, their classes, shortcuts etc.
+Object.freeze(gTestRegistry = { //Object to hold all tests, names, their classes, shortcuts etc.
     [kTestAcuityLetters]: {testName: "AcuityLetters", className: "FractControllerAcuityLetters", shortcut: "L", name4xport: "Acuity_Letters"},
     [kTestAcuityLandolt]: {testName: "AcuityLandolt", className: "FractControllerAcuityLandolt", shortcut: "C", name4xport: "Acuity_LandoltC"},
     [kTestAcuityE]: {testName: "AcuityE", className: "FractControllerAcuityE", shortcut: "E", name4xport: "Acuity_TumblingE"},
@@ -245,7 +245,7 @@ gTestRegistry = { //Object to hold all tests, names, their classes, shortcuts et
     [kTestBalmMotion]: {testName: "BalmMotion", className: "FractControllerBalmMotion", name4xport: "BalmMotion"},
     [kTestContrastDitherUnittest]: {testName: "ContrastDitherUnittest", className: "FractControllerContrastDitherUnittest", shortcut: "9"},
     [kTestCalCheck]: {testName: "CalibrationCheck", className: "FractControllerCalCheck", shortcut: "K"}
-};
+});
 kBalmTestIDs = [kTestBalmLight, kTestBalmLocation, kTestBalmMotion];
 gCurrentTestID = kTestNone;
 
