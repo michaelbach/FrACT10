@@ -51,11 +51,11 @@ Created by mb on 2026-12-10.
             CGContextShowTextAtPointCentered(cgc, 0, yPos, "Quick Spatial Calibration Check");
             yPos += 1.5 * lineHeight;
 
-            CGContextSelectFont(cgc, "28px sans-serif"); //must be CSS
-            let s = "Stroke width should be 1 cm, bar length/height: 3 cm.";
+            CGContextSelectFont(cgc, "26px sans-serif"); //must be CSS
+            let s = "Stroke width should be 1 cm, bar length and height: 3 cm.";
             CGContextShowTextAtPointCentered(cgc, 0, yPos, s);
             yPos += lineHeight;
-            s = "If not, →Settings▸Calibrate (with ruler or plastic card).";
+            s = "If not, →Settings▸General▸Calibrate with ruler or plastic card.";
             CGContextShowTextAtPointCentered(cgc, 0, yPos, s);
 
             if ([Settings isNotCalibrated]) {
