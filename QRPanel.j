@@ -51,11 +51,11 @@ Created by Bach on 2026-02-20.
         [contentView addSubview: lbl];
 
         //OK Button
-        const btnWidth = 80.0, btnHeight = 30.0;
+        const btnHeight = 30.0;
         const okButton = [[CPButton alloc] initWithFrame:
-            CGRectMake((bounds.size.width - btnWidth) / 2.0,
+            CGRectMake((bounds.size.width - kGuiButtonOkWidth) / 2.0,
                        bounds.size.height - btnHeight - 15.0,
-                       btnWidth, btnHeight)];
+                       kGuiButtonOkWidth, btnHeight)];
         [okButton setTitle: "OK"];
         [okButton setTarget: self];
         [okButton setAction: @selector(okClicked:)];

@@ -23,7 +23,6 @@
 
 
 const buttonsWidth = 130, buttonsHeight = 23;
-const buttonsOkWidth = 48;
 const buttonsY = (kFractHeight - buttonsHeight - 18);
 let SharedAboutAndHelpController = nil;
 
@@ -84,7 +83,7 @@ let SharedAboutAndHelpController = nil;
     [self addButtonWithTitle: "→FrACT home" frame: CGRectMake(kGuiMarginHorizontal, buttonsY, buttonsWidth, buttonsHeight) tag: 1 tooltip: "Opens the FrACT home page in your browser." selector: @selector(buttonGotoURLgivenTag_action:)];
     [self addButtonWithTitle: "→Manual" frame: CGRectMake(274, buttonsY, buttonsWidth, buttonsHeight) tag: 3 tooltip: "Opens the manual in your browser." selector: @selector(buttonGotoURLgivenTag_action:)];
     [self addButtonWithTitle: "→FrACT blog" frame: CGRectMake(508, buttonsY, buttonsWidth, buttonsHeight) tag: 2 tooltip: "Opens a webpage in your browser containing all FrACT blog entries" selector: @selector(buttonGotoURLgivenTag_action:)];
-    const btnOk = [self addButtonWithTitle: "OK" frame: CGRectMake(732, buttonsY, buttonsOkWidth, buttonsHeight) tag: -1 tooltip: "" selector: @selector(buttonAboutClose_action:)];
+    const btnOk = [self addButtonWithTitle: "OK" frame: CGRectMake(kFractWidth-kGuiButtonOkWidth-kGuiMarginHorizontal, buttonsY, kGuiButtonOkWidth, buttonsHeight) tag: -1 tooltip: "" selector: @selector(buttonAboutClose_action:)];
     [btnOk setBezelStyle:CPRoundedBezelStyle];
     [btnOk setKeyEquivalent: CPCarriageReturnCharacter];
 }
@@ -118,7 +117,8 @@ let SharedAboutAndHelpController = nil;
     [self addButtonWithTitle: "→Checklist" frame: CGRectMake(204, buttonsY, buttonsWidth, buttonsHeight) tag: 4 tooltip: "Opens the checklist in your browser"  selector: @selector(buttonGotoURLgivenTag_action:)];
     [self addButtonWithTitle: "→Acuity Formats" frame: CGRectMake(383, buttonsY, buttonsWidth, buttonsHeight) tag: 5 tooltip: "Opens the “Acuity Cheat Sheet” in your browser"  selector: @selector(buttonGotoURLgivenTag_action:)];
     [self addButtonWithTitle: "→Check Exported" frame: CGRectMake(561, buttonsY, buttonsWidth, buttonsHeight) tag: 6 tooltip: "Opens a webpage which will read and display the results exported by default after each test"  selector: @selector(buttonGotoURLgivenTag_action:)];
-    const btnOk = [self addButtonWithTitle: "OK" frame: CGRectMake(738, buttonsY, buttonsOkWidth, buttonsHeight) tag: -1 tooltip: ""  selector: @selector(buttonHelpClose_action:)];
+
+    const btnOk = [self addButtonWithTitle: "OK" frame: CGRectMake(kFractWidth-kGuiButtonOkWidth-kGuiMarginHorizontal, buttonsY, kGuiButtonOkWidth, buttonsHeight) tag: -1 tooltip: ""  selector: @selector(buttonHelpClose_action:)];
     [btnOk setBezelStyle:CPRoundedBezelStyle];
     [btnOk setKeyEquivalent: CPCarriageReturnCharacter];
 }

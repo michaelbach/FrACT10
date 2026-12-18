@@ -18,7 +18,7 @@
  */
 
 
-const buttonsWidth = 130, buttonsHeight = 23, buttonsOkWidth = 48;
+const buttonsWidth = 130, buttonsHeight = 23;
 const buttonsY = (kFractHeight - buttonsHeight - 18);
 
 
@@ -225,7 +225,7 @@ let SharedPlotController = nil;
     [contentView addSubview: btnPdf];
 
     const btnOk = [CPButton buttonWithTitle: "OK"];
-    [btnOk setFrame: CGRectMake(734, buttonsY, buttonsOkWidth, buttonsHeight)];
+    [btnOk setFrame: CGRectMake(734, buttonsY, kGuiButtonOkWidth, buttonsHeight)];
     [btnOk setTarget: self];  [btnOk setAction: @selector(buttonPlotClose_action:)];
     [btnOk setBezelStyle:CPRoundedBezelStyle];
     [btnOk setKeyEquivalent: CPCarriageReturnCharacter];

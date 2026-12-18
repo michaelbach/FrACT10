@@ -78,10 +78,10 @@ Created by mb on 2026-12-10.
     }
     
     if (!responseButtonsAdded) {
-        const buttonsHeight = 23, buttonsOkWidth = 48;
+        const buttonsHeight = 23;
         const buttonsY = kFractHeight - buttonsHeight + 18;
-        const buttonsX = kFractWidth-buttonsOkWidth-12;
-        const btnOk = [self addButtonWithTitle: "OK" frame: CGRectMake(buttonsX, buttonsY, buttonsOkWidth, buttonsHeight) tag: -1 tooltip: "" selector: @selector(buttonClose_action:)];
+        const buttonsX = kFractWidth-kGuiButtonOkWidth-kGuiMarginHorizontal;
+        const btnOk = [self addButtonWithTitle: "OK" frame: CGRectMake(buttonsX, buttonsY, kGuiButtonOkWidth, buttonsHeight) tag: -1 tooltip: "" selector: @selector(buttonClose_action:)];
           [btnOk setBezelStyle:CPRoundedBezelStyle];  [btnOk setKeyEquivalent: CPCarriageReturnCharacter];
     }
     CGContextRestoreGState(cgc);

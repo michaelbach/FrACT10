@@ -28,6 +28,8 @@ gFilename4ResultStorage = "FRACT10-FINAL-RESULT-STRING";
 gFilename4ResultsHistoryStorage = "FRACT10-RESULTS-HISTORY-STRING";
 kFractWidth = 800;  kFractHeight = 600;
 kGuiMarginHorizontal = 18;
+kGuiButtonOkWidth = 48;
+
 
 kKEY_RESPONSE_RIGHT = "6";  //geographic mapping of keys for numeric keypad
 kKEY_RESPONSE_UP_RIGHT = "9";

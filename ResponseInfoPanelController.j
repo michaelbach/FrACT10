@@ -16,7 +16,7 @@
 @import "Globals.j"
 
 
-const buttonsWidth = 130, buttonsHeight = 23, buttonsOkWidth = 64;
+const buttonsWidth = 130, buttonsHeight = 23;
 const buttonsY = (kFractHeight - buttonsHeight - 18);
 
 
@@ -98,14 +98,14 @@ const buttonsY = (kFractHeight - buttonsHeight - 18);
     [contentView addSubview: showPanelCheckbox];
 
     //Buttons
-    const okButton = [[CPButton alloc] initWithFrame: CGRectMake(kFractWidth-kGuiMarginHorizontal-buttonsOkWidth,buttonsY, buttonsOkWidth, buttonsHeight)];
+    const okButton = [[CPButton alloc] initWithFrame: CGRectMake(kFractWidth-kGuiMarginHorizontal-kGuiButtonOkWidth,buttonsY, kGuiButtonOkWidth, buttonsHeight)];
     [okButton setTitle: "OK"];
     [okButton setTarget: gAppController];
     [okButton setAction: @selector(runFractController2_actionOK:)];
     [okButton setKeyEquivalent: CPCarriageReturnCharacter];
     [contentView addSubview: okButton];
 
-    const cancelButton = [[CPButton alloc] initWithFrame: CGRectMake(kFractWidth-kGuiMarginHorizontal-2*buttonsOkWidth-kGuiMarginHorizontal, buttonsY, buttonsOkWidth, buttonsHeight)];
+    const cancelButton = [[CPButton alloc] initWithFrame: CGRectMake(kFractWidth-kGuiMarginHorizontal - 64- kGuiButtonOkWidth-kGuiMarginHorizontal, buttonsY, 64, buttonsHeight)];
     [cancelButton setTitle: "Cancel"];
     [cancelButton setTarget: gAppController];
     [cancelButton setAction: @selector(runFractController2_actionCancel:)];
