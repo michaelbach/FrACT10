@@ -38,6 +38,17 @@ Created by mb on 2026-12-10.
 }
 
 
+- (CPButton) addButtonWithTitle: (CPString) title frame: (CGRect) frame tag: (int) tag tooltip: (CPString) tooltip selector: (SEL) sel {
+    const b = [CPButton buttonWithTitle: title];
+    [b setFrame: frame];  [b setTarget: self];  [b setAction: sel];
+    if (tag >= 0) [b setTag: tag];
+    if (tooltip !== "") [b setToolTip: tooltip];
+    const contentView = [[CPApp keyWindow] contentView];
+    [contentView addSubview: b];
+    return b;
+}
+
+
 - (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerCalCheck>drawStimulusInRect");
     [self prepareDrawing];
     switch(state) {
@@ -67,10 +78,12 @@ Created by mb on 2026-12-10.
     }
     
     if (!responseButtonsAdded) {
-        const sze = 50, sze2 = sze / 2;
-        [self buttonCenteredAtX: gAppController.viewWidth - sze2 y: viewHeightHalf - sze2 size: sze title: "Done"];
+        const buttonsHeight = 23, buttonsOkWidth = 48;
+        const buttonsY = kFractHeight - buttonsHeight + 18;
+        const buttonsX = kFractWidth-buttonsOkWidth-12;
+        const btnOk = [self addButtonWithTitle: "OK" frame: CGRectMake(buttonsX, buttonsY, buttonsOkWidth, buttonsHeight) tag: -1 tooltip: "" selector: @selector(buttonClose_action:)];
+          [btnOk setBezelStyle:CPRoundedBezelStyle];  [btnOk setKeyEquivalent: CPCarriageReturnCharacter];
     }
-
     CGContextRestoreGState(cgc);
     [super drawStimulusInRect: dirtyRect];
 }
@@ -91,6 +104,9 @@ Created by mb on 2026-12-10.
 }
 
 
+- (IBAction) buttonClose_action: (id) sender { //console.info("FractControllerCalCheck>buttonClose_action")
+    [self runEnd];
+}
 - (void) processKeyDownEvent { //console.info("FractControllerCalCheck>processKeyDownEvent");
     switch (responseKeyChar) {
         default:
