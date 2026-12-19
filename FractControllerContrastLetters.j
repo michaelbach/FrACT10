@@ -15,24 +15,24 @@ Created by Bach on 2020-08-17
 
 - (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerContrastLetters>drawStimulusInRect");
     [self calculateForeBackColors];
-    [self prepareDrawing];
-    switch(state) {
-        case kStateDrawBack: break;
-        case kStateDrawFore:
-            [self drawFixMark];
-            break;
-        case kStateDrawFore2:
-            [optotypes drawLetterNr: [alternativesGenerator currentAlternative] withStrokeInPx: strokeSizeInPix];
-            [self drawFixMark3];
-            stimStrengthInDeviceunits = [self getCurrentContrastLogCSWeber];
-            trialInfoString = [self contrastComposeTrialInfoString]; //compose here after colors are set
-            break;
-        default: break;
-    }
-    
-    [self embedInNoise];
-    [self drawTouchControls];
-    CGContextRestoreGState(cgc);
+    [self withDrawingPrepared: function() {
+        switch(state) {
+            case kStateDrawBack: break;
+            case kStateDrawFore:
+                [self drawFixMark];
+                break;
+            case kStateDrawFore2:
+                [optotypes drawLetterNr: [alternativesGenerator currentAlternative] withStrokeInPx: strokeSizeInPix];
+                [self drawFixMark3];
+                stimStrengthInDeviceunits = [self getCurrentContrastLogCSWeber];
+                trialInfoString = [self contrastComposeTrialInfoString]; //compose here after colors are set
+                break;
+            default: break;
+        }
+
+        [self embedInNoise];
+        [self drawTouchControls];
+    }];
     [super drawStimulusInRect: dirtyRect];
 }
 

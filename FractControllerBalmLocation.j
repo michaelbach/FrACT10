@@ -27,28 +27,28 @@
 
 - (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerBalmLocation>drawStimulusInRect");
     trialInfoString = [self composeTrialInfoString];
-    [self prepareDrawing];
-    switch(state) {
-        case kStateDrawBack:
-            [optotypes fillCircleAtX: 0 y: 0 radius: radiusInPix];
-            break;
-        case kStateDrawFore://console.info("kStateDrawFore");
-            [[SoundManager sharedManager] playSound: kSoundTrialStart];
-            CGContextSetFillColor(cgc, gColorFore);
-            [optotypes fillCircleAtX: 0 y: 0 radius: radiusInPix];
-            const a = -Math.PI / 4 * [alternativesGenerator currentAlternative] + [MiscSpace degrees2radians: -33.33];
-            CGContextRotateCTM(cgc, a);
-            const r = [MiscSpace pixelFromDegree: [Settings balmLocationEccentricityInDeg]];
-            CGContextBeginPath(cgc);
-            CGContextMoveToPoint(cgc, 0, 0);
-            CGContextAddLineToPoint(cgc, r, 0);
-            CGContextAddArc(cgc, 0, 0, r, 0, [MiscSpace degrees2radians: 66.66], 1);
-            CGContextFillPath(cgc);
-            discardKeyEntries = NO; //now allow responding
-            break;
-        default: break;
-    }
-    CGContextRestoreGState(cgc);
+    [self withDrawingPrepared: function() {
+        switch(state) {
+            case kStateDrawBack:
+                [optotypes fillCircleAtX: 0 y: 0 radius: radiusInPix];
+                break;
+            case kStateDrawFore://console.info("kStateDrawFore");
+                [[SoundManager sharedManager] playSound: kSoundTrialStart];
+                CGContextSetFillColor(cgc, gColorFore);
+                [optotypes fillCircleAtX: 0 y: 0 radius: radiusInPix];
+                const a = -Math.PI / 4 * [alternativesGenerator currentAlternative] + [MiscSpace degrees2radians: -33.33];
+                CGContextRotateCTM(cgc, a);
+                const r = [MiscSpace pixelFromDegree: [Settings balmLocationEccentricityInDeg]];
+                CGContextBeginPath(cgc);
+                CGContextMoveToPoint(cgc, 0, 0);
+                CGContextAddLineToPoint(cgc, r, 0);
+                CGContextAddArc(cgc, 0, 0, r, 0, [MiscSpace degrees2radians: 66.66], 1);
+                CGContextFillPath(cgc);
+                discardKeyEntries = NO; //now allow responding
+                break;
+            default: break;
+        }
+    }];
     CGContextSetFillColor(cgc, gColorBack);
     [super drawStimulusInRect: dirtyRect];
 }

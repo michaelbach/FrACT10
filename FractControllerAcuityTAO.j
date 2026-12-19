@@ -26,29 +26,29 @@ Created by Bach on 2020-05-21
 
 - (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerAcuityTAO>drawStimulusInRect");
     trialInfoString = [self acuityComposeTrialInfoString];
-    [self prepareDrawing];
-    switch(state) {
-        case kStateDrawBack: break;
-        case kStateDrawFore:
-            [gAppController.taoController drawTaoWithStrokeInPx: stimStrengthInDeviceunits taoNumber: [alternativesGenerator currentAlternative]];
-            [self prepareDrawingTransformUndo]; //otherwise the button numbers are subject to "display transform"
-            const size = gAppController.viewWidth / (nAlternatives * 2 + 2)
-            if (!responseButtonsAdded) {
-                for (let i = 0; i < (nAlternatives); i++) {
-                    const button = [self buttonCenteredAtX: (i + 0.75) * 2 * size y: viewHeightHalf - 0.5 * size size: size title: "" keyEquivalent: [@"1234567890" characterAtIndex: i]];
-                    [button setImage: [gAppController.taoController imageNumber: i]];
-                    [button setImageScaling: CPImageScaleProportionallyDown];
+    [self withDrawingPrepared: function() {
+        switch(state) {
+            case kStateDrawBack: break;
+            case kStateDrawFore:
+                [gAppController.taoController drawTaoWithStrokeInPx: stimStrengthInDeviceunits taoNumber: [alternativesGenerator currentAlternative]];
+                [self drawingPreparedTransformUndo]; //otherwise the button numbers are subject to "display transform"
+                const size = gAppController.viewWidth / (nAlternatives * 2 + 2)
+                if (!responseButtonsAdded) {
+                    for (let i = 0; i < (nAlternatives); i++) {
+                        const button = [self buttonCenteredAtX: (i + 0.75) * 2 * size y: viewHeightHalf - 0.5 * size size: size title: "" keyEquivalent: [@"1234567890" characterAtIndex: i]];
+                        [button setImage: [gAppController.taoController imageNumber: i]];
+                        [button setImageScaling: CPImageScaleProportionallyDown];
+                    }
+                    [self buttonCenteredAtX: (10 + 0.75) * 2 * size y: viewHeightHalf - 0.5 * size size: size title: "Ø"];
                 }
-                [self buttonCenteredAtX: (10 + 0.75) * 2 * size y: viewHeightHalf - 0.5 * size size: size title: "Ø"];
-            }
-            CGContextSetTextDrawingMode(cgc, kCGTextFill);
-            CGContextSelectFont(cgc, "36px sans-serif"); //this, surprisingly, must be CSS
-            for (let i = 0; i < (nAlternatives); i++)
-                CGContextShowTextAtPoint(cgc, (i + 0.5) * 2 * size + size / 2 - 8, gAppController.viewHeight - 1.4 * size, [Misc stringFromInteger: (i + 1) % 10]);
-            break;
-        default: break;
-    }
-    CGContextRestoreGState(cgc);
+                CGContextSetTextDrawingMode(cgc, kCGTextFill);
+                CGContextSelectFont(cgc, "36px sans-serif"); //this, surprisingly, must be CSS
+                for (let i = 0; i < (nAlternatives); i++)
+                    CGContextShowTextAtPoint(cgc, (i + 0.5) * 2 * size + size / 2 - 8, gAppController.viewHeight - 1.4 * size, [Misc stringFromInteger: (i + 1) % 10]);
+                break;
+            default: break;
+        }
+    }];
     [super drawStimulusInRect: dirtyRect];
 }
 

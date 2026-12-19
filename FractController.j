@@ -209,9 +209,10 @@ kStateDrawBack = 0; kStateDrawFore = 1; kStateDrawFore2 = 2;
 
 
 /**
- Standard things for all tests, includes the display transform
+ Standard drawing setup for all tests, including the display transform.
+ Pairs CGContextSaveGState / CGContextRestoreGState around drawBlock.
  */
-- (void) prepareDrawing { //console.info("FractController>prepareDrawing");
+- (void) withDrawingPrepared: (id) drawBlock { //console.info("FractController>withDrawingPrepared");
     cgc = [[CPGraphicsContext currentContext] graphicsPort];
     const viewBounds = [[[self window] contentView] bounds];
     CGContextSetFillColor(cgc, gColorBack);
@@ -224,27 +225,33 @@ kStateDrawBack = 0; kStateDrawFore = 1; kStateDrawFore2 = 2;
     }
     CGContextFillRect(cgc, viewBounds);
     CGContextSaveGState(cgc);
-    CGContextTranslateCTM(cgc,  viewWidthHalf, viewHeightHalf); //origin to center
-    CGContextTranslateCTM(cgc,  -xEccInPix, -yEccInPix); //eccentric if desired
-    switch ([Settings displayTransform]) { //mirroring etc.
-        case 1: CGContextScaleCTM(cgc, -1, 1);  break;
-        case 2: CGContextScaleCTM(cgc, 1, -1);  break;
-        case 3: CGContextScaleCTM(cgc, -1, -1);  break;
+    try {
+        CGContextTranslateCTM(cgc,  viewWidthHalf, viewHeightHalf); //origin to center
+        CGContextTranslateCTM(cgc,  -xEccInPix, -yEccInPix); //eccentric if desired
+        switch ([Settings displayTransform]) { //mirroring etc.
+            case 1: CGContextScaleCTM(cgc, -1, 1);  break;
+            case 2: CGContextScaleCTM(cgc, 1, -1);  break;
+            case 3: CGContextScaleCTM(cgc, -1, -1);  break;
+        }
+        CGContextSetFillColor(cgc, gColorFore);
+        if (drawBlock) drawBlock();
+    } finally {
+        CGContextRestoreGState(cgc);
     }
-    CGContextSetFillColor(cgc, gColorFore);
 }
 
 
 /**
- At this time we have to undo the transform, so that the buttons in TAO are ok
+ Undo the display transform, so that the buttons in TAO are ok
  */
-- (void) prepareDrawingTransformUndo {
-    switch ([Settings displayTransform]) { //opposite sequence than above
+- (void) drawingPreparedTransformUndo {
+    switch ([Settings displayTransform]) { //opposite sequence than above: scale, then translate
         case 1: CGContextScaleCTM(cgc, -1, 1);  break;
         case 2: CGContextScaleCTM(cgc, 1, -1);  break;
         case 3: CGContextScaleCTM(cgc, -1, -1);  break;
     }
-    CGContextTranslateCTM(cgc,  xEccInPix, yEccInPix);  CGContextTranslateCTM(cgc,  -viewWidthHalf, -viewHeightHalf);
+    CGContextTranslateCTM(cgc,  xEccInPix, yEccInPix);
+    CGContextTranslateCTM(cgc,  -viewWidthHalf, -viewHeightHalf);
 }
 
 

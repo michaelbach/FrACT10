@@ -99,26 +99,26 @@ Created by Bach on 14.08.2017.
 
 - (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerAcuityVernier>drawStimulusInRect");
     trialInfoString = [self acuityComposeTrialInfoString];
-    [self prepareDrawing];
-    switch(state) {
-        case kStateDrawBack:  break;
-        case kStateDrawFore: //console.info("kStateDrawFore");
-            [self  drawVernierAtX: 0 y: 0
-                          vLength: [MiscSpace pixelFromDegree: [Settings vernierLength] / 60.0]
-                            sigma: [MiscSpace pixelFromDegree: [Settings vernierWidth] / 60.0]
-                        gapHeight: [MiscSpace pixelFromDegree: [Settings vernierGap] / 60.0]
-                       offsetSize: stimStrengthInDeviceunits
-                 offsetIsTopRight: [alternativesGenerator currentAlternative] !== 0]
-            break;
-        default: break;
-    }
-    if ([Settings enableTouchControls] && (!responseButtonsAdded)) {
-        const sze = 50, sze2 = sze / 2;
-        [self buttonCenteredAtX: gAppController.viewWidth - sze2 y: 0 size: sze title: "6"];
-        [self buttonCenteredAtX: sze2 y: 0 size: sze title: "4"];
-        [self buttonCenteredAtX: gAppController.viewWidth - sze2 y: viewHeightHalf - sze2 size: sze title: "Ø"];
-    }
-    CGContextRestoreGState(cgc);
+    [self withDrawingPrepared: function() {
+        switch(state) {
+            case kStateDrawBack:  break;
+            case kStateDrawFore: //console.info("kStateDrawFore");
+                [self  drawVernierAtX: 0 y: 0
+                              vLength: [MiscSpace pixelFromDegree: [Settings vernierLength] / 60.0]
+                                sigma: [MiscSpace pixelFromDegree: [Settings vernierWidth] / 60.0]
+                            gapHeight: [MiscSpace pixelFromDegree: [Settings vernierGap] / 60.0]
+                           offsetSize: stimStrengthInDeviceunits
+                     offsetIsTopRight: [alternativesGenerator currentAlternative] !== 0]
+                break;
+            default: break;
+        }
+        if ([Settings enableTouchControls] && (!responseButtonsAdded)) {
+            const sze = 50, sze2 = sze / 2;
+            [self buttonCenteredAtX: gAppController.viewWidth - sze2 y: 0 size: sze title: "6"];
+            [self buttonCenteredAtX: sze2 y: 0 size: sze title: "4"];
+            [self buttonCenteredAtX: gAppController.viewWidth - sze2 y: viewHeightHalf - sze2 size: sze title: "Ø"];
+        }
+    }];
     [super drawStimulusInRect: dirtyRect];
 }
 

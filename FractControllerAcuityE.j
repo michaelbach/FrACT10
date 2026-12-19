@@ -29,17 +29,17 @@ Created by Bach on 14.08.2017.
 
 - (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerAcuityE>drawStimulusInRect");
     trialInfoString = [self acuityComposeTrialInfoString];
-    [self prepareDrawing];
-    switch(state) {
-        case kStateDrawBack:  break;
-        case kStateDrawFore: //console.info("kStateDrawFore");
-            [optotypes tumblingEWithStrokeInPx: stimStrengthInDeviceunits direction: [alternativesGenerator currentAlternative]];
-            break;
-        default: break;
-    }
-    [self embedInNoise];
-    [self drawTouchControls];
-    CGContextRestoreGState(cgc);
+    [self withDrawingPrepared: function() {
+        switch(state) {
+            case kStateDrawBack:  break;
+            case kStateDrawFore: //console.info("kStateDrawFore");
+                [optotypes tumblingEWithStrokeInPx: stimStrengthInDeviceunits direction: [alternativesGenerator currentAlternative]];
+                break;
+            default: break;
+        }
+        [self embedInNoise];
+        [self drawTouchControls];
+    }];
     [super drawStimulusInRect: dirtyRect];
 }
 

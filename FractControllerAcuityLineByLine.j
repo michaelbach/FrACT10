@@ -114,51 +114,50 @@ Created by mb on 2021-12-21.
 
 - (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerAcuityLineByLine>drawStimulusInRect");
     logMARdelta1line = [Settings isLineByLineChartModeConstantVA] ? 0 : 0.1;
-    [self prepareDrawing];
-    switch(state) {
-        case kStateDrawBack: break;
-        case kStateDrawFore:
-            const lines = [1, 3, 5][[Settings lineByLineLinesIndex]];
-            CGContextSaveGState(cgc);
-            if (![Settings isLineByLineChartModeConstantVA]) { //make the block about centered. No, center the center line: no shift
-                //CGContextTranslateCTM(cgc, 0, (lines - 1) * 15);
-            }
-            [self drawOneLineShiftedByLines: 0];
-            for (let i = 1; i <= (lines - 1) / 2; i++) {
-                [self drawOneLineShiftedByLines: -i]; [self drawOneLineShiftedByLines: i];
-            }
-            CGContextRestoreGState(cgc);
-            CGContextSetFillColor(cgc, [CPColor blueColor]);
-            CGContextSetTextDrawingMode(cgc, kCGTextFill);
-            CGContextSelectFont(cgc, "24px sans-serif"); //must be CSS
-            let stringWidth = 140, lineHeight = 24;
-            CGContextShowTextAtPoint(cgc, -viewWidthHalf, -viewHeightHalf + lineHeight, " Use ↑↓, ⇄");
-            let s = (lines > 1) ? "middle line: " : "";
+    [self withDrawingPrepared: function() {
+        switch(state) {
+            case kStateDrawBack: break;
+            case kStateDrawFore:
+                const lines = [1, 3, 5][[Settings lineByLineLinesIndex]];
+                CGContextSaveGState(cgc);
+                if (![Settings isLineByLineChartModeConstantVA]) { //make the block about centered. No, center the center line: no shift
+                    //CGContextTranslateCTM(cgc, 0, (lines - 1) * 15);
+                }
+                [self drawOneLineShiftedByLines: 0];
+                for (let i = 1; i <= (lines - 1) / 2; i++) {
+                    [self drawOneLineShiftedByLines: -i]; [self drawOneLineShiftedByLines: i];
+                }
+                CGContextRestoreGState(cgc);
+                CGContextSetFillColor(cgc, [CPColor blueColor]);
+                CGContextSetTextDrawingMode(cgc, kCGTextFill);
+                CGContextSelectFont(cgc, "24px sans-serif"); //must be CSS
+                let stringWidth = 140, lineHeight = 24;
+                CGContextShowTextAtPoint(cgc, -viewWidthHalf, -viewHeightHalf + lineHeight, " Use ↑↓, ⇄");
+                let s = (lines > 1) ? "middle line: " : "";
 
-            if ([Settings showAcuityFormatSnellenFractionFoot]) {
-                s += [self format4SnellenInFeet: [MiscSpace decVAfromLogMAR: localLogMAR]] + " ";
-            } else {
-                s += [Misc stringFromNumber: localLogMAR decimals: 1 localised: YES] + " LogMAR ";
-            }
-            try {
-                const tInfo = cgc.measureText(s);
-                stringWidth = tInfo.width;
-                //lineHeight=tInfo.emHeightAscent+tInfo.emHeightDescent;
-            } catch(e) {}
-            CGContextShowTextAtPoint(cgc, viewWidthHalf - stringWidth, -viewHeightHalf + lineHeight, s);
-            break;
-        default: break;
-    }
-    
-    if (!responseButtonsAdded) {
-        const sze = 50, sze2 = sze / 2;
-        [self buttonCenteredAtX: gAppController.viewWidth - sze2 y: viewHeightHalf - sze2 size: sze title: "Ø"];
-        const contentView = [[self window] contentView];
-        [contentView addSubview: acuityNLinesPopup]; //to directly change number of lines
-        [contentView addSubview: acuityNOptosPopup]; //to directly change number of optotypes
-    }
+                if ([Settings showAcuityFormatSnellenFractionFoot]) {
+                    s += [self format4SnellenInFeet: [MiscSpace decVAfromLogMAR: localLogMAR]] + " ";
+                } else {
+                    s += [Misc stringFromNumber: localLogMAR decimals: 1 localised: YES] + " LogMAR ";
+                }
+                try {
+                    const tInfo = cgc.measureText(s);
+                    stringWidth = tInfo.width;
+                    //lineHeight=tInfo.emHeightAscent+tInfo.emHeightDescent;
+                } catch(e) {}
+                CGContextShowTextAtPoint(cgc, viewWidthHalf - stringWidth, -viewHeightHalf + lineHeight, s);
+                break;
+            default: break;
+        }
 
-    CGContextRestoreGState(cgc);
+        if (!responseButtonsAdded) {
+            const sze = 50, sze2 = sze / 2;
+            [self buttonCenteredAtX: gAppController.viewWidth - sze2 y: viewHeightHalf - sze2 size: sze title: "Ø"];
+            const contentView = [[self window] contentView];
+            [contentView addSubview: acuityNLinesPopup]; //to directly change number of lines
+            [contentView addSubview: acuityNOptosPopup]; //to directly change number of optotypes
+        }
+    }];
     //CGContextTranslateCTM(cgc, 0, -verticalOffset); //so crowding is also offset //CROWDING not work???
     [super drawStimulusInRect: dirtyRect];
 }

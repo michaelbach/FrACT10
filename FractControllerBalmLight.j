@@ -22,20 +22,20 @@
 
 - (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerBalmLight>drawStimulusInRect");
     trialInfoString = [self composeTrialInfoString];
-    [self prepareDrawing];
-    switch(state) {
-        case kStateDrawBack: break;
-        case kStateDrawFore://console.info("kStateDrawFore");
-            [[SoundManager sharedManager] playSound: kSoundTrialStart];
-            if ([alternativesGenerator currentAlternative] !== 0) {
-                CGContextSetFillColor(cgc, gColorFore);
-                CGContextFillRect(cgc, CGRectMake(-viewWidthHalf, -viewHeightHalf, gAppController.viewWidth, gAppController.viewHeight));
-            }
-            discardKeyEntries = NO; //now allow responding
-            break;
-        default: break;
-    }
-    CGContextRestoreGState(cgc);
+    [self withDrawingPrepared: function() {
+        switch(state) {
+            case kStateDrawBack: break;
+            case kStateDrawFore://console.info("kStateDrawFore");
+                [[SoundManager sharedManager] playSound: kSoundTrialStart];
+                if ([alternativesGenerator currentAlternative] !== 0) {
+                    CGContextSetFillColor(cgc, gColorFore);
+                    CGContextFillRect(cgc, CGRectMake(-viewWidthHalf, -viewHeightHalf, gAppController.viewWidth, gAppController.viewHeight));
+                }
+                discardKeyEntries = NO; //now allow responding
+                break;
+            default: break;
+        }
+    }];
     CGContextSetFillColor(cgc, gColorBack);
     [super drawStimulusInRect: dirtyRect];
 }

@@ -28,20 +28,20 @@ Created by Bach on 18.07.2017.
 
 - (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerAcuityLandolt>drawStimulusInRect");
     trialInfoString = [self acuityComposeTrialInfoString];
-    [self prepareDrawing];
-    switch(state) {
-        case kStateDrawBack: break;
-        case kStateDrawFore: //console.info("kStateDrawFore");
-            if (([Settings nAlternatives] === 4) && ([Settings isLandoltObliqueOnly])) {
-                [alternativesGenerator setCurrentAlternative: [alternativesGenerator currentAlternative] + 1];
-            }
-            [optotypes drawLandoltWithStrokeInPx: stimStrengthInDeviceunits landoltDirection: [alternativesGenerator currentAlternative]];
-            break;
-        default: break;
-    }
-    [self embedInNoise];
-    [self drawTouchControls];
-    CGContextRestoreGState(cgc);
+    [self withDrawingPrepared: function() {
+        switch(state) {
+            case kStateDrawBack: break;
+            case kStateDrawFore: //console.info("kStateDrawFore");
+                if (([Settings nAlternatives] === 4) && ([Settings isLandoltObliqueOnly])) {
+                    [alternativesGenerator setCurrentAlternative: [alternativesGenerator currentAlternative] + 1];
+                }
+                [optotypes drawLandoltWithStrokeInPx: stimStrengthInDeviceunits landoltDirection: [alternativesGenerator currentAlternative]];
+                break;
+            default: break;
+        }
+        [self embedInNoise];
+        [self drawTouchControls];
+    }];
     [super drawStimulusInRect: dirtyRect];
 }
 

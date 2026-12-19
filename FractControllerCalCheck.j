@@ -50,41 +50,41 @@ Created by mb on 2026-12-10.
 
 
 - (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerCalCheck>drawStimulusInRect");
-    [self prepareDrawing];
-    switch(state) {
-        case kStateDrawBack: break;
-        case kStateDrawFore:
-            [optotypes drawPlusWithStrokeInPx: [MiscSpace strokePixelsFromlogMAR: localLogMAR]];
-            CGContextSetFillColor(cgc, [CPColor blueColor]);
-            CGContextSetTextDrawingMode(cgc, kCGTextFill);
-            CGContextSelectFont(cgc, "36px sans-serif"); //must be CSS
-            let lineHeight = 36, yPos = -viewHeightHalf + lineHeight;
-            CGContextShowTextAtPointCentered(cgc, 0, yPos, "Quick Spatial Calibration Check");
-            yPos += 1.5 * lineHeight;
+    [self withDrawingPrepared: function() {
+        switch(state) {
+            case kStateDrawBack: break;
+            case kStateDrawFore:
+                [optotypes drawPlusWithStrokeInPx: [MiscSpace strokePixelsFromlogMAR: localLogMAR]];
+                CGContextSetFillColor(cgc, [CPColor blueColor]);
+                CGContextSetTextDrawingMode(cgc, kCGTextFill);
+                CGContextSelectFont(cgc, "36px sans-serif"); //must be CSS
+                let lineHeight = 36, yPos = -viewHeightHalf + lineHeight;
+                CGContextShowTextAtPointCentered(cgc, 0, yPos, "Quick Spatial Calibration Check");
+                yPos += 1.5 * lineHeight;
 
-            CGContextSelectFont(cgc, "26px sans-serif"); //must be CSS
-            let s = "Stroke width should be 1 cm, bar length and height: 3 cm.";
-            CGContextShowTextAtPointCentered(cgc, 0, yPos, s);
-            yPos += lineHeight;
-            s = "If not, →Settings▸General▸Calibrate with ruler or plastic card.";
-            CGContextShowTextAtPointCentered(cgc, 0, yPos, s);
+                CGContextSelectFont(cgc, "26px sans-serif"); //must be CSS
+                let s = "Stroke width should be 1 cm, bar length and height: 3 cm.";
+                CGContextShowTextAtPointCentered(cgc, 0, yPos, s);
+                yPos += lineHeight;
+                s = "If not, →Settings▸General▸Calibrate with ruler or plastic card.";
+                CGContextShowTextAtPointCentered(cgc, 0, yPos, s);
 
-            if ([Settings isNotCalibrated]) {
-                s = "(probably not calibrated yet)";
-                CGContextShowTextAtPointCentered(cgc, 0, viewHeightHalf - 3 * lineHeight, s);
-            }
-            break;
-        default: break;
-    }
-    
-    if (!responseButtonsAdded) {
-        const buttonsHeight = 23;
-        const buttonsY = kFractHeight - buttonsHeight + 18;
-        const buttonsX = kFractWidth-kGuiButtonOkWidth-kGuiMarginHorizontal;
-        const btnOk = [self addButtonWithTitle: "OK" frame: CGRectMake(buttonsX, buttonsY, kGuiButtonOkWidth, buttonsHeight) tag: -1 tooltip: "" selector: @selector(buttonClose_action:)];
-          [btnOk setBezelStyle:CPRoundedBezelStyle];  [btnOk setKeyEquivalent: CPCarriageReturnCharacter];
-    }
-    CGContextRestoreGState(cgc);
+                if ([Settings isNotCalibrated]) {
+                    s = "(probably not calibrated yet)";
+                    CGContextShowTextAtPointCentered(cgc, 0, viewHeightHalf - 3 * lineHeight, s);
+                }
+                break;
+            default: break;
+        }
+
+        if (!responseButtonsAdded) {
+            const buttonsHeight = 23;
+            const buttonsY = kFractHeight - buttonsHeight + 18;
+            const buttonsX = kFractWidth-kGuiButtonOkWidth-kGuiMarginHorizontal;
+            const btnOk = [self addButtonWithTitle: "OK" frame: CGRectMake(buttonsX, buttonsY, kGuiButtonOkWidth, buttonsHeight) tag: -1 tooltip: "" selector: @selector(buttonClose_action:)];
+              [btnOk setBezelStyle:CPRoundedBezelStyle];  [btnOk setKeyEquivalent: CPCarriageReturnCharacter];
+        }
+    }];
     [super drawStimulusInRect: dirtyRect];
 }
 

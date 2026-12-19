@@ -72,42 +72,42 @@
 
 - (void) drawStimulusInRect: (CGRect) dirtyRect { //console.info("FractControllerBalmMotion>drawStimulusInRect, state: ", state);
     trialInfoString = [self composeTrialInfoString];
-    [self prepareDrawing];
-    switch(state) {
-        case kStateDrawBack:
-            [self drawAllDotsDx: 0 dy: 0];
-            break;
-        case kStateDrawFore://console.info("kStateDrawFore");
-            if (!isMoving) { //detect first time
-                [[SoundManager sharedManager] playSound: kSoundTrialStart];
-                isMoving = YES;  motionOffset = 0;  animationTimeStamp = -1;
-                discardKeyEntries = NO; //now allow responding
-            }
-            let dx, dy;
-            switch ([alternativesGenerator currentAlternative]) {
-                case 0: dx = motionOffset; dy = 0;  break;
-                case 2: dx = 0; dy = -motionOffset;  break;
-                case 4: dx = - motionOffset; dy = 0;  break;
-                case 6: dx = 0; dy = motionOffset;  break;
-            }
-            [self drawAllDotsDx: dx dy: dy];
-            if (animationRequestID) window.cancelAnimationFrame(animationRequestID);
-            animationRequestID = window.requestAnimationFrame(function(timeStamp) {
-                //console.info("frameAnimation", timeStamp)
-                animationRequestID = 0;
-                if (isMoving) {
-                    if (animationTimeStamp < 0) animationTimeStamp = timeStamp;
-                    const deltaTSecs = (timeStamp - animationTimeStamp) / 1000;
-                    animationTimeStamp = timeStamp;
-                    motionOffset += speedInPixPerSec * deltaTSecs;
-                    if (motionOffset > viewWidthHalf) motionOffset -= viewWidthHalf;
-                    [[[self window] contentView] display];
+    [self withDrawingPrepared: function() {
+        switch(state) {
+            case kStateDrawBack:
+                [self drawAllDotsDx: 0 dy: 0];
+                break;
+            case kStateDrawFore://console.info("kStateDrawFore");
+                if (!isMoving) { //detect first time
+                    [[SoundManager sharedManager] playSound: kSoundTrialStart];
+                    isMoving = YES;  motionOffset = 0;  animationTimeStamp = -1;
+                    discardKeyEntries = NO; //now allow responding
                 }
-            })
-            break;
-        default: break;
-    }
-    CGContextRestoreGState(cgc);
+                let dx, dy;
+                switch ([alternativesGenerator currentAlternative]) {
+                    case 0: dx = motionOffset; dy = 0;  break;
+                    case 2: dx = 0; dy = -motionOffset;  break;
+                    case 4: dx = - motionOffset; dy = 0;  break;
+                    case 6: dx = 0; dy = motionOffset;  break;
+                }
+                [self drawAllDotsDx: dx dy: dy];
+                if (animationRequestID) window.cancelAnimationFrame(animationRequestID);
+                animationRequestID = window.requestAnimationFrame(function(timeStamp) {
+                    //console.info("frameAnimation", timeStamp)
+                    animationRequestID = 0;
+                    if (isMoving) {
+                        if (animationTimeStamp < 0) animationTimeStamp = timeStamp;
+                        const deltaTSecs = (timeStamp - animationTimeStamp) / 1000;
+                        animationTimeStamp = timeStamp;
+                        motionOffset += speedInPixPerSec * deltaTSecs;
+                        if (motionOffset > viewWidthHalf) motionOffset -= viewWidthHalf;
+                        [[[self window] contentView] display];
+                    }
+                })
+                break;
+            default: break;
+        }
+    }];
     CGContextSetFillColor(cgc, gColorBack);
     [super drawStimulusInRect: dirtyRect];
 }

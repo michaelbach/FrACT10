@@ -156,44 +156,44 @@ const specialBcmStepsize = 0.1;
     if (isGratingColor) {
         gColorFore = [Settings gratingForeColor];  gColorBack = [Settings gratingBackColor];
     }
-    [self prepareDrawing];
-    if (!isGratingColor) {
-        CGContextSetFillColor(cgc, [CPColor colorWithWhite: [MiscLight devicegrayFromLuminance: 0.5] alpha: 1]);
-        CGContextFillRect(cgc, CGRectMake(-viewWidthHalf, +viewHeightHalf, gAppController.viewWidth, -gAppController.viewHeight));
-    }
-    switch(state) {
-        case kStateDrawBack: break;
-        case kStateDrawFore:
-            [self drawFixMark];
-            break;
-        case kStateDrawFore2:
-            if ([self isContrastG]) {
-                contrastMichelsonPercent = [MiscLight contrastMichelsonPercentFromLogCSWeber: stimStrengthInDeviceunits];
-                spatialFreqCPD = [Settings gratingCPD];
-            } else { //acuity_grating
-                contrastMichelsonPercent = [Settings gratingContrastMichelsonPercent];
-                spatialFreqCPD = [self freqFromThresholderunits: stimStrengthInThresholderUnits];
-                if ([Settings specialBcmOn]) {
-                    spatialFreqCPD = specialBcmFreq;
+    [self withDrawingPrepared: function() {
+        if (!isGratingColor) {
+            CGContextSetFillColor(cgc, [CPColor colorWithWhite: [MiscLight devicegrayFromLuminance: 0.5] alpha: 1]);
+            CGContextFillRect(cgc, CGRectMake(-viewWidthHalf, +viewHeightHalf, gAppController.viewWidth, -gAppController.viewHeight));
+        }
+        switch(state) {
+            case kStateDrawBack: break;
+            case kStateDrawFore:
+                [self drawFixMark];
+                break;
+            case kStateDrawFore2:
+                if ([self isContrastG]) {
+                    contrastMichelsonPercent = [MiscLight contrastMichelsonPercentFromLogCSWeber: stimStrengthInDeviceunits];
+                    spatialFreqCPD = [Settings gratingCPD];
+                } else { //acuity_grating
+                    contrastMichelsonPercent = [Settings gratingContrastMichelsonPercent];
+                    spatialFreqCPD = [self freqFromThresholderunits: stimStrengthInThresholderUnits];
+                    if ([Settings specialBcmOn]) {
+                        spatialFreqCPD = specialBcmFreq;
+                    }
                 }
-            }
-            periodInPixel = Math.max([MiscSpace periodInPixelFromSpatialFrequency: spatialFreqCPD], 2);
-            let dir = [alternativesGenerator currentAlternative];
-            if ([Settings isGratingMasked]) {
-                CGContextBeginPath(cgc);
-                const r = 0.5 * [MiscSpace pixelFromDegree: [Settings gratingMaskDiaInDeg]];
-                CGContextAddEllipseInRect(cgc, CGRectMake(0 - r, 0 - r, 2 * r, 2 * r));
-                CGContextClosePath(cgc);  CGContextClip(cgc);
-            }
-            [self gratingWithPeriodInPx: periodInPixel direction: dir contrast: contrastMichelsonPercent];
-            [self drawFixMark3];
-            trialInfoString = [self contrastComposeTrialInfoString];
-            break;
-        default: break;
-    }
-    [self embedInNoise];
-    [self drawTouchControls];
-    CGContextRestoreGState(cgc);
+                periodInPixel = Math.max([MiscSpace periodInPixelFromSpatialFrequency: spatialFreqCPD], 2);
+                let dir = [alternativesGenerator currentAlternative];
+                if ([Settings isGratingMasked]) {
+                    CGContextBeginPath(cgc);
+                    const r = 0.5 * [MiscSpace pixelFromDegree: [Settings gratingMaskDiaInDeg]];
+                    CGContextAddEllipseInRect(cgc, CGRectMake(0 - r, 0 - r, 2 * r, 2 * r));
+                    CGContextClosePath(cgc);  CGContextClip(cgc);
+                }
+                [self gratingWithPeriodInPx: periodInPixel direction: dir contrast: contrastMichelsonPercent];
+                [self drawFixMark3];
+                trialInfoString = [self contrastComposeTrialInfoString];
+                break;
+            default: break;
+        }
+        [self embedInNoise];
+        [self drawTouchControls];
+    }];
     [super drawStimulusInRect: dirtyRect];
     if ([self isContrastG]) {
         [TrialHistoryManager setValue: contrastMichelsonPercent];
