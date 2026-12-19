@@ -154,7 +154,8 @@ basic flow:
     const retVal = (logCSWMaximal - d) / logCSWMaximal
     return retVal;
 }
-- (void) unittestContrastDeviceThresholdConversion {
+//This ↓ is never called
+- (void) unittestContrastDeviceThresholdConversion { console.info("FractControllerContrast>unittestContrastDeviceThresholdConversion");
     for (let i = 0; i <= 1.0; i += 0.1) {
         const d = [self stimDeviceunitsFromThresholderunits: i];
         console.info("threshh: ", i, ", devUnits: ", d, ", threshh: ", [self stimThresholderunitsFromDeviceunits: d]);
