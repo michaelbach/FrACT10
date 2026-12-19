@@ -1,7 +1,7 @@
 # History
 
 2026-12-19 refactor `drawRect` so `CGContextSaveGState` and `CGContextRestoreGState` are always paired in one
-  place; refactor: extract the crowding renderer mostly shared between contrast and acuity  into `FractController`; check uncalled contrast unittests
+  place; refactor: extract the crowding renderer mostly shared between contrast and acuity  into `FractController`; check uncalled contrast unittests; add shortcut keys to plastic card GUI
 2026-12-18 improve: proper 'OK' button for CalCheck, add `kGuiButtonOkWidth` to harmonize button size accros all panels
 2026-12-11 avoid HTML-message-based runstart while a test is running already; add CalCheck to testingSuite
 2026-12-10 add CalCheck

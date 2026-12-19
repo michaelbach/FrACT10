@@ -69,8 +69,10 @@ const buttonsY = (kFractHeight - buttonsHeight - 18);
     [contentView addSubview: placeCardText];
 
     [self addButtonWithTitle: "+ +" frame: CGRectMake(kGuiMarginHorizontal, buttonsY, buttonsWidth, buttonsHeight) tag: 1 tooltip: "Click or press to increase the size of the plastic card image by 10%" selector: @selector(buttonPlasticCardPlusMinus_action:)];
-    [self addButtonWithTitle: "+" frame: CGRectMake(66, buttonsY, buttonsWidth, buttonsHeight) tag: 0 tooltip: "Click or press to increase the size of the plastic card image by 1%" selector: @selector(buttonPlasticCardPlusMinus_action:)];
-    [self addButtonWithTitle: "–" frame: CGRectMake(113, buttonsY, buttonsWidth, buttonsHeight) tag: 2 tooltip: "Click or press to decrease the size of the plastic card image by 1%" selector: @selector(buttonPlasticCardPlusMinus_action:)];
+    const buttonPlus = [self addButtonWithTitle: "+" frame: CGRectMake(66, buttonsY, buttonsWidth, buttonsHeight) tag: 0 tooltip: "Click or press to increase the size of the plastic card image by 1%" selector: @selector(buttonPlasticCardPlusMinus_action:)];
+    [buttonPlus setKeyEquivalent: "+"];
+    const buttonMinus = [self addButtonWithTitle: "–" frame: CGRectMake(113, buttonsY, buttonsWidth, buttonsHeight) tag: 2 tooltip: "Click or press to decrease the size of the plastic card image by 1%" selector: @selector(buttonPlasticCardPlusMinus_action:)];
+    [buttonMinus setKeyEquivalent: "-"];
     [self addButtonWithTitle: "– –" frame: CGRectMake(160, buttonsY, buttonsWidth, buttonsHeight) tag: 3 tooltip: "Click or press to decrease the size of the plastic card image by 10%" selector: @selector(buttonPlasticCardPlusMinus_action:)];
 
     const instructionLabel = [[MDBLabel alloc] initWithFrame: CGRectMake(210, buttonsY, 300, buttonsHeight)];
