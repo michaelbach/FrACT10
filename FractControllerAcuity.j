@@ -33,70 +33,8 @@
         //console.info(_value, CPCarriageReturnCharacter);
     }
     [TrialHistoryManager setValue: _value];
-    if (([Settings crowdingType] > 0) && (gCurrentTestID !== kTestAcuityLineByLine) && (gCurrentTestID !== kTestContrastDitherUnittest)) {
-        if (gCurrentTestID !== kTestAcuityVernier) { //don't do crowding with Vernier etc.
-            CGContextSaveGState(cgc);
-            CGContextTranslateCTM(cgc, viewWidthHalf, viewHeightHalf); //origin to center
-            CGContextTranslateCTM(cgc, -xEccInPix, -yEccInPix);
-            const crowdingGap = [self crowdingGapFromStrokeWidth: stimStrengthInDeviceunits];
-            const distance4bars = crowdingGap + (0.5 + 2.5) * stimStrengthInDeviceunits;
-            const distance4optotypes = crowdingGap + 5 * stimStrengthInDeviceunits;
-            CGContextSetLineWidth(cgc, stimStrengthInDeviceunits);
-            CGContextSetStrokeColor(cgc, gColorFore);
-            switch ([Settings crowdingType]) {
-                case 0:  break; //should not occur here anyway
-                case 1: //flanking bars
-                    const length2 = stimStrengthInDeviceunits * 2.5;
-                    [optotypes strokeVLineAtX: -distance4bars y0: -length2 y1: length2];
-                    [optotypes strokeVLineAtX: distance4bars y0: -length2 y1: length2];
-                    break;
-                case 2: //flanking rings
-                    for (let i = -1; i <= 1; i++) { //console.info(i);
-                        const tempX = i * distance4optotypes;
-                        CGContextTranslateCTM(cgc,  -tempX, 0);
-                        if (i !== 0)  [optotypes drawLandoltWithStrokeInPx: stimStrengthInDeviceunits landoltDirection: -1];
-                        CGContextTranslateCTM(cgc,  +tempX, 0);
-                    }  break;
-                case 3:    //surounding bars
-                    const length4 = stimStrengthInDeviceunits * 4;
-                    CGContextSetLineCap(cgc,  kCGLineCapRound);
-                    [optotypes strokeVLineAtX: -distance4bars y0: -length4 y1: length4];
-                    [optotypes strokeVLineAtX: distance4bars y0: -length4 y1: length4];
-                    [optotypes strokeHLineAtX0: -length4 y: -distance4bars x1: length4];
-                    [optotypes strokeHLineAtX0: -length4 y: distance4bars x1: length4];
-                    break;
-                case 4:  //surounding ring: gap + 2.5 strokes + ½ stroke for stroke width
-                    [optotypes strokeCircleAtX: 0 y: 0 radius: distance4bars];
-                    break;
-                case 5: //surrounding square
-                    const frameSizeX2 = 2 * distance4bars, frameSize = distance4bars;
-                    CGContextStrokeRect(cgc, CGRectMake(-frameSize, -frameSize, frameSizeX2, frameSizeX2));
-                    break;
-                case 6:    //row of optotypes
-                    let rowAlternatives = [[AlternativesGenerator alloc] initWithNumAlternatives: nAlternatives andNTrials: 5 obliqueOnly: NO];
-                    for (let i = -2; i <= 2; i++) {
-                        const tempX = i * distance4optotypes;
-                        CGContextTranslateCTM(cgc, -tempX, 0);
-                        if (i !== 0)  {
-                            let directionInRow = [rowAlternatives nextAlternative];
-                            if (directionInRow === [alternativesGenerator currentAlternative])
-                                directionInRow = [rowAlternatives nextAlternative];
-                            switch (gCurrentTestID) {
-                                case kTestAcuityLetters:
-                                    [optotypes drawLetterNr: directionInRow withStrokeInPx: stimStrengthInDeviceunits];  break;
-                                case kTestAcuityE:
-                                    [optotypes tumblingEWithStrokeInPx: stimStrengthInDeviceunits direction: directionInRow];  break;
-                                case kTestAcuityTAO:
-                                    [gAppController.taoController drawTaoWithStrokeInPx: stimStrengthInDeviceunits taoNumber: directionInRow];  break;
-                                default:
-                                    [optotypes drawLandoltWithStrokeInPx: stimStrengthInDeviceunits landoltDirection: directionInRow];
-                            }
-                        }
-                        CGContextTranslateCTM(cgc, +tempX, 0);
-                    }  break;
-            }
-            CGContextRestoreGState(cgc);
-        }
+    if (!([kTestAcuityLineByLine, kTestAcuityVernier, kTestContrastDitherUnittest].includes(gCurrentTestID))) {
+        [self drawCrowdingOfType: [Settings crowdingType] stroke: stimStrengthInDeviceunits];
     }
     [self drawCenterFixMark];
     [super drawStimulusInRect: dirtyRect];

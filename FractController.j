@@ -506,6 +506,78 @@ kStateDrawBack = 0; kStateDrawFore = 1; kStateDrawFore2 = 2;
 }
 
 
+- (void) drawCrowdingOfType: (int) crowdingType stroke: (float) stroke {
+    if (crowdingType <= 0) return;
+    CGContextSaveGState(cgc);
+    try {
+        CGContextTranslateCTM(cgc, viewWidthHalf, viewHeightHalf); //origin to center
+        CGContextTranslateCTM(cgc, -xEccInPix, -yEccInPix);
+        const crowdingGap = [self crowdingGapFromStrokeWidth: stroke];
+        const distance4bars = crowdingGap + (0.5 + 2.5) * stroke;
+        const distance4optotypes = crowdingGap + 5 * stroke;
+        CGContextSetLineWidth(cgc, stroke);
+        CGContextSetStrokeColor(cgc, gColorFore);
+        switch (crowdingType) {
+            case 1: //flanking bars
+                const length2 = stroke * 2.5;
+                [optotypes strokeVLineAtX: -distance4bars y0: -length2 y1: length2];
+                [optotypes strokeVLineAtX: distance4bars y0: -length2 y1: length2];
+                break;
+            case 2: //flanking rings
+                for (let i = -1; i <= 1; i++) {
+                    const tempX = i * distance4optotypes;
+                    CGContextTranslateCTM(cgc, -tempX, 0);
+                    if (i !== 0) [optotypes drawLandoltWithStrokeInPx: stroke landoltDirection: -1];
+                    CGContextTranslateCTM(cgc, +tempX, 0);
+                }
+                break;
+            case 3: //surrounding bars
+                const length4 = stroke * 4;
+                CGContextSetLineCap(cgc, kCGLineCapRound);
+                [optotypes strokeVLineAtX: -distance4bars y0: -length4 y1: length4];
+                [optotypes strokeVLineAtX: distance4bars y0: -length4 y1: length4];
+                [optotypes strokeHLineAtX0: -length4 y: -distance4bars x1: length4];
+                [optotypes strokeHLineAtX0: -length4 y: distance4bars x1: length4];
+                break;
+            case 4: //surrounding ring: gap + 2.5 strokes + ½ stroke for stroke width
+                [optotypes strokeCircleAtX: 0 y: 0 radius: distance4bars];
+                break;
+            case 5: //surrounding square
+                const frameSizeX2 = 2 * distance4bars, frameSize = distance4bars;
+                CGContextStrokeRect(cgc, CGRectMake(-frameSize, -frameSize, frameSizeX2, frameSizeX2));
+                break;
+            case 6: //row of optotypes
+                let rowAlternatives = [[AlternativesGenerator alloc] initWithNumAlternatives: nAlternatives andNTrials: 5 obliqueOnly: NO];
+                for (let i = -2; i <= 2; i++) {
+                    const tempX = i * distance4optotypes;
+                    CGContextTranslateCTM(cgc, -tempX, 0);
+                    if (i !== 0) {
+                        let directionInRow = [rowAlternatives nextAlternative];
+                        if (directionInRow === [alternativesGenerator currentAlternative])
+                            directionInRow = [rowAlternatives nextAlternative];
+                        switch (gCurrentTestID) {
+                            case kTestAcuityLetters:
+                            case kTestContrastLetters:
+                                [optotypes drawLetterNr: directionInRow withStrokeInPx: stroke]; break;
+                            case kTestAcuityE:
+                            case kTestContrastE:
+                                [optotypes tumblingEWithStrokeInPx: stroke direction: directionInRow]; break;
+                            case kTestAcuityTAO:
+                                [gAppController.taoController drawTaoWithStrokeInPx: stroke taoNumber: directionInRow]; break;
+                            default:
+                                [optotypes drawLandoltWithStrokeInPx: stroke landoltDirection: directionInRow];
+                        }
+                    }
+                    CGContextTranslateCTM(cgc, +tempX, 0);
+                }
+                break;
+        }
+    } finally {
+        CGContextRestoreGState(cgc);
+    }
+}
+
+
 - (async void) runEnd { //console.info("FractController>runEnd");
     [self invalidateTrialTimers];
     const sv = [[[self window] contentView] subviews];
