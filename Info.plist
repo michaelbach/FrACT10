@@ -15,7 +15,9 @@
 	<key>Main cib file base name</key>
 	<string>MainMenu.cib</string>
 	<key>VersionDate</key>
-	<string>2026-12-19a</string>
+	<string>2026-12-28</string>
+	<key>UILaunchImageFile</key>
+	<string></string>
 	<key>UILaunchScreens</key>
 	<dict>
 		<key>UILaunchScreenDefinitions</key>
