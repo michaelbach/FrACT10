@@ -48,7 +48,7 @@
         case kTestAcuityLandolt:
         case kTestAcuityE:
         case kTestAcuityTAO:
-            if (iTrial < nTrials) { //premature end
+            if (iTrial <= nTrials) { //premature end, including an unanswered final trial
                 [gAppController setResultStringFieldTo: gAbortMessage];
             } else {
                 if ([Settings isAcuityPresentedConstant]) {

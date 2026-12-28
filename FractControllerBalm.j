@@ -88,7 +88,7 @@
 
 - (void) runEnd { //console.info("FractControllerBalm>runEnd");
     [Settings setAuditoryFeedback4trialIndex: savedauditoryFeedback4trialIndex];
-    if (iTrial < nTrials) { //premature end
+    if (iTrial <= nTrials) { //premature end, including an unanswered final trial
         [gAppController setResultStringFieldTo: gAbortMessage];
     } else {
         [gAppController setResultStringFieldTo: [self composeResultString]];

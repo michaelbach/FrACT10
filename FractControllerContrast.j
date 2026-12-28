@@ -101,7 +101,7 @@ Created by Bach on 2020-09-02
 
 
 - (void) runEnd { //console.info("FractControllerContrast>runEnd");
-    if (iTrial < nTrials) { //premature end
+    if (iTrial <= nTrials) { //premature end, including an unanswered final trial
         [gAppController setResultStringFieldTo: gAbortMessage];
     } else {
         stimStrengthInDeviceunits = Math.min(stimStrengthInDeviceunits, gMaxResultLogCSWeber);

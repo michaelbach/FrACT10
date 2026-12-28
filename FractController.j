@@ -584,7 +584,7 @@ kStateDrawBack = 0; kStateDrawFore = 1; kStateDrawFore2 = 2;
     for (let svi of sv) [svi removeFromSuperview];
     [[self window] setDelegate: nil];
     [[self window] close];
-    [gAppController setRunAborted: (iTrial < nTrials)]; //premature end?
+    [gAppController setRunAborted: (iTrial <= nTrials)]; //premature end, including an unanswered final trial
     [gAppController setCurrentTestResultExportString: [self composeExportString]];
     //delay to give the screen time to update for immediate response feedback
     await [Misc asyncDelaySeconds: 0.03];

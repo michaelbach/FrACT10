@@ -132,7 +132,7 @@ Created by Bach on 14.08.2017.
 
 
 - (void) runEnd { //console.info("FractControllerAcuityVernier>runEnd");
-    if (iTrial < nTrials) { //premature end
+    if (iTrial <= nTrials) { //premature end, including an unanswered final trial
         [gAppController setResultStringFieldTo: gAbortMessage];
     } else {
         [gAppController setResultStringFieldTo: [self composeResultString]];
