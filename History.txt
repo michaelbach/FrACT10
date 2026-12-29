@@ -1,5 +1,6 @@
 # History
 
+2026-12-29 udate deployment target, deploy
 2026-12-28 update Cappuccino frameworks, avoids error "unload is not allowed in this document", fix uncaught premature end when aborting on last trial
 2026-12-19 refactor `drawRect` so `CGContextSaveGState` and `CGContextRestoreGState` are always paired in one
   place; refactor: extract the crowding renderer mostly shared between contrast and acuity  into `FractController`; check uncalled contrast unittests; add shortcut keys to plastic card GUI; fix regression where `kAuditory…` was misspelled in the json file
